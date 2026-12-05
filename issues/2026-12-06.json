@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-06",
+ "title": "2026年12月6日号",
+ "summary": "NISTが古い暗号の廃止スケジュール前倒しを表明し、ChromeはP-256の認証局を2027年3月15日から信頼しない方針です。耐量子暗号への移行が「計画」から「期限つきの実務」に変わりつつあります。",
+ "articles": [
+  {
+   "id": "nist-timeline",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月3日（米国）",
+   "title": "NISTが「耐量子暗号の標準は安全」と表明。古い暗号の廃止スケジュールは前倒しへ",
+   "levels": {
+    "hs": {
+     "lead": "暗号のルールを決めるアメリカの機関が「新しい暗号は大丈夫。古い暗号の引退は早めます」と発表しました。",
+     "body": "<p>前号で、AIの研究で暗号の弱点が見つかったという話を紹介しました。これを受けて、世界の暗号の“ものさし”を作っている米国立標準技術研究所（NIST）が声明を出しました。</p><p>中身は2つです。①量子コンピュータに強い新しい暗号（耐量子暗号）は引き続き信頼できる。②量子コンピュータに弱い古い暗号は、これまでより早く引退させる予定。たとえるなら「新しい鍵は大丈夫。古い鍵の交換期限は早めます」というお知らせです。新しい期限の日付はまだ出ていません。</p>",
+     "fig": [
+      "移行の4つの段階",
+      "flow"
+     ]
+    },
+    "it": {
+     "lead": "NISTは12月3日の声明で、PQC標準への信頼を維持しつつ、量子計算機に弱い方式の廃止スケジュールをより厳しく改訂すると表明しました。",
+     "body": "<ul><li>NISTはAnthropicの研究報告とNSAの勧告を検討したうえで「耐量子暗号の標準の安全性に引き続き自信を持っている」と説明。</li><li>組織への呼びかけ：重要・高リスクのシステムから優先して、予定していたPQC移行を前倒しする。</li><li>NIST自身とコミュニティで、量子計算機に弱いアルゴリズム（RSA・楕円曲線暗号など）がいつまで十分な安全性を保てるかを見直す。</li><li>「改訂版のより積極的な廃止スケジュール」を近く公表予定。新しい日付はまだ示されていません。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "NIST声明（2026-12-03）：PQC標準（FIPS 203/204/205）への信頼は維持、quantum-vulnerable方式のdeprecation timelineを短縮改訂へ。",
+     "body": "<ul><li>現行の移行計画（NIST IR 8547案）は、量子脆弱な公開鍵暗号を2030年以降deprecated、2035年以降disallowedとする内容。改訂版の日付は未公表。</li><li>声明は個別方式（ML-KEM、ML-DSA等）や攻撃の詳細には触れていません。</li><li>報道によれば、2026年6月の大統領令による米連邦の期限（鍵確立2030年、署名2031年）も見直し対象になり得るとの指摘があります（Biometric Update）。</li><li>実務：暗号インベントリを先に整え、重要システムを優先順位付け。期限の前倒しに備え、ハイブリッド鍵交換（X25519MLKEM768）の有効化など“今できる”対策を進める。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：NISTは「新しい暗号は安全」「古い暗号は早く捨てる」を同時に言っています。期限が前倒しになる可能性が高い以上、暗号を差し替えやすい作り（クリプトアジリティ）を持つ組織ほど対応が楽になります。",
+   "sources": [
+    {
+     "name": "NIST Statement on Implications of Recent Research on Cryptographic Security（2026-12-03）",
+     "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+    },
+    {
+     "name": "Biometric Update（2026-12）",
+     "url": "https://www.biometricupdate.com/202612/nist-plans-faster-phaseout-of-quantum-vulnerable-cryptography"
+    }
+   ]
+  },
+  {
+   "id": "chrome-p256",
+   "tag": "研究",
+   "hot": false,
+   "date": "2026年12月3日（米国）",
+   "title": "Chromeが2027年3月15日から「P-256」の認証局を信頼しない方針。Webの証明書に入れ替えの波",
+   "levels": {
+    "hs": {
+     "lead": "Googleのブラウザ「Chrome」が、ある種類の古い鍵で作られたウェブサイトの“身分証明書”を、来年3月から信用しないと発表しました。",
+     "body": "<p>安全なウェブサイト（https）は、「認証局」という発行元が出した身分証明書を持っています。Chromeは、発行元が「P-256」という種類の鍵を使っている場合、2027年3月15日からその証明書を信用せず、警告画面を出す予定です。</p><p>サイトを見る人は特に何もしなくてよいですが、サイトを運営する側は、別の発行元から証明書を取り直す必要があります。暗号を“早めに取り替える”動きが、実際のインターネットで始まった例です。</p>",
+     "fig": [
+      "鍵の中身だけを取り替える",
+      "lock"
+     ]
+    },
+    "it": {
+     "lead": "Googleは2027年3月15日以降、ECDSA P-256の鍵を持つ認証局（CA）につながる証明書をChromeで信頼しない方針を発表しました。",
+     "body": "<ul><li>対象は認証局（中間CA・ルートCA）の鍵。該当するサイトには全画面の警告（インタースティシャル）を表示する予定。</li><li>運営者は、チェーン内にP-256のCA鍵があるか確認し、P-256を使わない認証局から3月15日までに証明書を再取得するよう求められています。</li><li>Googleはあわせて、サーバー鍵のP-256からの移行と、ハイブリッド鍵交換（X25519MLKEM768）の採用も推奨。</li><li>Let's Encryptは同日、自社のECDSAルート・中間CAは384ビット鍵だと説明し、ECDSA証明書の既定を384ビットにするよう推奨しました。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "Chrome：2027-03-15以降、ECDSA P-256（secp256r1）のCA鍵にチェーンするTLSサーバー証明書を不信任。代替は「理想的にはCNSA 1.0準拠」のCA。",
+     "body": "<ul><li>Googleは影響を受ける全CAに連絡済みと説明。理由としてPQC移行の「緊急性の高まり」を挙げています。</li><li>ポスト量子の認証については、Merkle Tree Certificates（MTC）を「来年のごく早い時期」に提供する計画。Let's EncryptもML-DSAを使うMTCを2027年2月初めのGAを目標に開発中。</li><li>Let's Encrypt：ECDSAルート/中間は384ビット、RSAルート4096・中間2048ビット。ACMEクライアントはECDSA 384ビット、RSA 3072ビットを既定にするよう推奨。</li><li>確認：<code>openssl s_client -showcerts</code>でチェーンを取得し、サーバーが送らないルートも含めて鍵種別を確認。社内PKIはP-384やRSAで新ルートを作り、信頼ストアへ再配布が必要。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "Let's Encryptの鍵（同社発表）",
+      "head": [
+       "種類",
+       "鍵"
+      ],
+      "rows": [
+       [
+        "ECDSA ルート・中間",
+        "384ビット"
+       ],
+       [
+        "RSA ルート",
+        "4096ビット"
+       ],
+       [
+        "RSA 中間",
+        "2048ビット（増強を検討）"
+       ],
+       [
+        "PQ（MTC）",
+        "ML-DSA、2027年2月初めGA目標"
+       ]
+      ]
+     }
+    }
+   },
+   "opinion": "見方（編集部）：期限まで約3か月半しかなく、通常の証明書入れ替えより短い猶予です。証明書の場所と発行元を一覧で把握できているかが、そのまま対応の速さになります。",
+   "sources": [
+    {
+     "name": "Google「Keeping HTTPS connections safe in Chrome」（2026-12-03）",
+     "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+    },
+    {
+     "name": "Let's Encrypt（2026-12-03）",
+     "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms"
+    }
+   ]
+  },
+  {
+   "id": "stripe-pqc",
+   "tag": "金融",
+   "hot": false,
+   "date": "2026年12月3〜4日",
+   "title": "決済大手Stripe、年内にダッシュボードとAPIで耐量子の鍵交換に対応へ",
+   "levels": {
+    "hs": {
+     "lead": "ネットのお金のやり取りを支えるStripeが「年内に新しい暗号に対応する」と発表しました。",
+     "body": "<p>Stripeは、お店のネット決済を裏側で支える会社です。NSAの呼びかけを受け、社内の多くのシステムはすでに新しい暗号（耐量子暗号）にしていて、2026年12月31日までに、お店向けの管理画面やつなぎ口（API）でも使えるようにする予定だと発表しました。</p><p>新しいスマホやブラウザなら自動で対応するので、多くの人は何もしなくて大丈夫。ただ、古いソフトは更新が必要になることがあります。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Stripeは12月31日までにDashboardとAPIでポスト量子の鍵交換アルゴリズムをサポートする予定です。",
+     "body": "<ul><li>社内システムの多くはPQC導入済みで、今後は決済・資金管理・AI・暗号資産を含む全製品とパートナーへ展開。</li><li>今回のNSA勧告は進行中の攻撃ではなく研究成果に基づくもので、Stripeのシステムや利用者データへの影響は確認されていないと説明。</li><li>最新のOS・ブラウザ・暗号ライブラリの多くは自動でPQCを使うため、多くの利用者は設定変更不要。古い環境は更新が必要な場合あり。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "Stripe：2026-12-31までにDashboard/APIでPQ鍵交換をサポート予定。API連携側のTLSスタックの対応状況確認が論点。",
+     "body": "<ul><li>推奨として、OS・ソフトの定期更新、APIキー管理、NISTフレームワークの参照、自社・外部・連携先の暗号の棚卸しと中核システムからの優先移行を挙げています。</li><li>具体的なアルゴリズム名は発表に記載なし。発表は、古いバージョンや未更新のソフトウェア環境では更新が必要になる場合があるとしており、API連携側のTLSライブラリの更新計画も確認が必要です。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：決済のように取引相手が多い分野では、自社だけでなく接続先のソフトの古さが移行のボトルネックになります。",
+   "sources": [
+    {
+     "name": "ストライプジャパン プレスリリース（PR TIMES、2026-12-04）",
+     "url": "https://prtimes.jp/main/html/rd/p/000000146.000077879.html"
+    }
+   ]
+  },
+  {
+   "id": "kev-apim-ping",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月4日（米国）",
+   "title": "Azure API ManagementとPingIDMの脆弱性が攻撃に悪用。CISAが対応期限を12月7日に設定",
+   "levels": {
+    "hs": {
+     "lead": "クラウドの「受付窓口」とID管理の仕組みに穴があり、実際に悪用されました。対応期限はわずか3日後です。",
+     "body": "<p>米CISAが「実際に攻撃に使われている弱点リスト（KEV）」に3件を追加しました。1つはMicrosoftのクラウドで、アプリの“受付窓口”役（API Management）の古いタイプ。もう1つは会社のアカウントを管理するPingIDMです。</p><p>Microsoft側の修正はすでに済んでいますが、修正前に盗まれた合い言葉（パスワードや鍵）は、そのままでは使えてしまいます。家の鍵穴を直しても、盗まれた合鍵は作り直さないと危ない、というのと同じです。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CISAは12月4日、Azure APIM（Classic）のCVE-2026-139934とPingIDMの2件をKEVに追加し、米連邦機関に12月7日までの対応を求めました。",
+     "body": "<ul><li>CVE-2026-139934（CVSS 9.8）：認証なしの遠隔攻撃者が細工したリクエストで管理操作（シークレット管理を含む）を実行可能。影響はClassic層のみで、v2とConsumptionは対象外。</li><li>Microsoftは11月19日にサービス側で修正済み（利用者がダウンロードする更新はなし）。ただし修正前に持ち出された資格情報は有効なまま。</li><li>ノルウェー国家安全保障局（NSM）は、不明な攻撃者がアクセストークンやシークレット、named valueを狙ったと公表。</li><li>CVE-2026-80325／80326（いずれもCVSS 9.3）：PingIDMで、権限の低い利用者による任意スクリプト実行やアクセス制御の回避が可能。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "KEV追加 2026-12-04、FCEB期限 2026-12-07：CVE-2026-139934（Azure APIM Classic, Incorrect Authorization）、CVE-2026-80325/80326（PingIDM）。",
+     "body": "<ul><li>APIM：Classicのシークレットは漏えい前提で扱い、発行元で新しい資格情報を作成→APIM更新→動作確認→旧資格情報を失効、の順でローテーション（Microsoftの手順）。APIMが参照するKey Vaultのシークレットも対象。</li><li>ログで不審なシークレット一覧取得、未知のサブスクリプション・ポリシー・バックエンドを点検。今後はマネージドIDとバージョン無しのKey Vault参照へ。</li><li>PingIDM：8.1.x／8.0.x／7.5.x系などが影響。修正版と設定ガイダンスはPing Identityの公式アドバイザリで確認。攻撃者・IoCは未公表。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：クラウド側で直っても「盗まれた鍵」は自動では無効になりません。修正済みでも利用者側の作業が残る典型例です。",
+   "sources": [
+    {
+     "name": "The Hacker News（2026-12）",
+     "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+    },
+    {
+     "name": "CISA アラート（2026-12-04）",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "Microsoft Tech Community：Rotating credentials in Azure API Management（2026-11-21）",
+     "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478"
+    }
+   ]
+  },
+  {
+   "id": "movabletype",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月1日",
+   "title": "Movable Typeに悪用中の脆弱性。JPCERT/CCとIPAが注意喚起、修正版へ更新を",
+   "levels": {
+    "hs": {
+     "lead": "日本で多く使われているブログ・サイト作成ソフト「Movable Type」に、乗っ取りにつながる穴が見つかり、すでに攻撃されています。",
+     "body": "<p>Movable Typeは、会社や自治体のホームページ作りにも使われる日本発のソフトです。この弱点を使うと、外から勝手にサーバーへ命令を送れてしまいます。開発元は実際の攻撃を確認しています。</p><p>管理している人は、すぐに新しい版に更新する必要があります。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CVE-2026-125615はOSコマンドインジェクションで、遠隔の第三者が任意のOSコマンドを実行できるおそれがあります。開発元が悪用を確認しています。",
+     "body": "<ul><li>対象：Movable Type 9.3.1以前、9.0.11以前、8.8.7以前（Advanced含む）、Premium 9.3.1以前、9.0.11以前、2.19以前。3.3以降の全版が影響とされ、サポート終了版も含みます。</li><li>修正版：Movable Type 9.3.2／9.0.12／8.8.8、Premium 9.3.2／9.0.12／2.20。クラウド版は12月1日のメンテナンスで修正済み。</li><li>すぐ更新できない場合の回避策：mt-wizard.cgi を削除する。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CVE-2026-125615 / JVN#73624238 / JPCERT-AT-2026-0036（2026-12-01）。シックス・アパートが悪用を観測。",
+     "body": "<ul><li>3.3以降の全版が影響とされ、サポート終了版も含まれます。修正版の無い版は、サポート中の版への移行か mt-wizard.cgi の削除が必要です。</li><li>開発元が侵害調査の方法を公開しています。更新とあわせて、すでに侵害されていないかを開発元の手順で確認してください。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "JPCERT/CC 注意喚起（2026-12-01）",
+     "url": "https://www.jpcert.or.jp/at/2026/at260036.html"
+    },
+    {
+     "name": "IPA 重要なセキュリティ情報（2026-12-01）",
+     "url": "https://www.ipa.go.jp/security/security-alert/2026/20261201-jvn.html"
+    }
+   ]
+  },
+  {
+   "id": "cjdoor",
+   "tag": "研究",
+   "hot": false,
+   "date": "2026年12月4日",
+   "title": "JPCERT/CC、暗号化メッシュ網「cjdns」を悪用するバックドア「CJDoor」を分析",
+   "levels": {
+    "hs": {
+     "lead": "ネットにつながる機器に住みつく“裏口”プログラムが、JPCERT/CCによって詳しく調べられました。",
+     "body": "<p>見つかったプログラムは、ルーターのような機器に入り込み、攻撃者専用の“秘密の地下トンネル網”に機器をつないでしまいます。通信は暗号で包まれているので、外から中身を見て見つけるのは難しいとされています。</p><p>暗号は守る道具ですが、攻撃者が隠れるためにも使われる、という例です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CJDoorはMIPS 64bit向けLinuxのパッシブ型バックドアで、感染機器をcjdnsの暗号化オーバーレイ網にノードとして参加させます。",
+     "body": "<ul><li>関連する攻撃者はUAT-7810。JPCERT/CCは同者の配布サーバー2台が一覧表示可能な状態（Open Directory）だったことから検体を発見。</li><li>C2へ定期通信せず、ランダムなUDPポートで待ち受け。任意のシェルコマンド実行やリバースシェル起動などが可能。</li><li>同者が関わるとされるORB網「LapDogs」の感染端末は、米国・東南アジア中心に日本でも確認されたとの報告（SecurityScorecard）。CJDoorの感染規模は不明。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "cjdns v20ベースの改変版。CryptoAuthによるノード間暗号化をそのまま利用し、独自メッセージ型（0x1F、lnkq/lnkr、Bencode）を追加。",
+     "body": "<ul><li>--initで鍵ペア・ノードIDを生成し端末情報をHTTP GETで送信、--confで設定と自身を削除して待ち受け。設定はXSalsa20で暗号化保存。</li><li>痕跡：TUNインタフェース pp1000、/tmp/ud や ts、iptables NATテーブルの不審ルール、IPv6の有効化。IoCは記事の付録Aを参照。</li><li>通信内容での検知は難しいため、エッジ機器のファイル・インタフェース・NAT設定の点検が現実的。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "JPCERT/CC Eyes（2026-12-04）",
+     "url": "https://blogs.jpcert.or.jp/ja/2026/12/cjdoor.html"
+    }
+   ]
+  }
+ ]
+}

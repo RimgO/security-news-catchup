@@ -10,6 +10,11 @@
   "row": 1
  },
  {
+  "year": 2027.2,
+  "label": "Chrome P-256 CA不信任",
+  "row": 0
+ },
+ {
   "year": 2028,
   "label": "英国 発見と計画",
   "row": 2
