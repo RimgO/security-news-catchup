@@ -1,0 +1,154 @@
+{
+ "date": "2026-12-07",
+ "title": "2026年12月7日号",
+ "summary": "OpenAIとAnthropicが、AIで見つけた暗号の弱点は「今すぐの脅威ではない」としつつ、耐量子暗号への移行を2027年前半に前倒しすると表明しました。開発ツールTeamCityの脆弱性悪用、デバイスコードを使った乗っ取り、英国の身代金支払い禁止も取り上げます。",
+ "articles": [
+  {
+   "id": "ai-crypto-statement",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月5日（米国）",
+   "title": "OpenAIとAnthropicが共同声明。AIが見つけた暗号の弱点は「今すぐの脅威ではない」、耐量子暗号への移行は前倒し",
+   "levels": {
+    "hs": {
+     "lead": "AIの研究中に「ネットの暗号の弱点」が見つかったと、AI企業2社が説明しました。すぐに危険なわけではないけれど、新しい暗号への引っ越しは急ごう、という話です。",
+     "body": "<p>OpenAIとAnthropicは、発表前の新しいAIを試している最中に、インターネットを守っている暗号の一部に弱点を見つけ、米国政府に報告していました。12月5日、2社はそろって「この弱点は数学そのものに昔からあったもので、今すぐ一般の人に危険が及ぶものではない」と説明しました。</p><p>たとえるなら、ずっと使ってきた金庫の設計に、理屈の上での弱いところが見つかったようなものです。いきなり開けられるわけではありませんが、まったく別の作りの新しい金庫（耐量子暗号）へ早めに移すのが安心です。2社は、自分たちのシステムの引っ越しを「数年先」から「2027年前半」に早めると言っています。</p>",
+     "fig": [
+      "錠前を作り直さず、中の仕組みだけ入れ替える（クリプトアジリティ）",
+      "lock"
+     ]
+    },
+    "it": {
+     "lead": "2社は弱点の中身を公表していませんが、「NISTの耐量子暗号標準には影響しない」と明言し、NIST標準への移行を早めるよう呼びかけました。",
+     "body": "<ul><li>2社はそれぞれ別に弱点を見つけ、米政府に報告。何をいつ公開するかも政府と相談した。12月2日のNSAなどの発表は、この発見を踏まえたものだと説明。</li><li>どの暗号方式が対象かは、企業も政府も公表していない。</li><li>2社の対応：発見内容へのアクセスを制限し、手法や時期は非公開。最も高性能なモデルが暗号攻撃の開発に使われないよう安全策を強化。</li><li>自社システムの耐量子暗号への移行を2027年前半に前倒しし、重要なシステムはさらに早く終える。</li><li>市場では暗号資産の売りなど動揺も出た（TechCrunch）。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "対象アルゴリズムは非公開。共同声明は「NIST PQC標準（ML-KEM／ML-DSA等）には影響しない」とし、Anthropicの格子問題の論文とも無関係と述べています。",
+     "body": "<ul><li>声明の要点：弱点は「underlying mathematics」にあり常に存在していた／即時の公衆への脅威ではない／NIST PQCは別の数学原理に基づき同じ弱点を共有しない。</li><li>米政府（NSA・ONCD・CISA）の12月2日の共同声明も「即時かつ広範な脅威ではない」としつつ移行の加速を要請。</li><li>2社はAI企業の暗号研究を制限する案には反対の立場で、正当な研究を遅らせても敵対者の発見は止められないと主張（CyberScoop、TechCrunch）。</li><li>CloudflareのCEOは、RSAや楕円曲線暗号を使うものは影響を受けうると想定すべきとXに投稿（TechCrunch）。公式には確認されていない。</li><li>実務：鍵交換のハイブリッドPQC（X25519MLKEM768等）の有効化、証明書・署名系の移行計画、暗号インベントリの整備を前倒しで。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：対象が明かされない以上、「RSAや楕円曲線も危ないかもしれない」と考えて移行を早めるのが現実的です。今回の騒ぎは、量子計算機だけでなくAIも暗号の寿命を縮めうることを示しており、暗号を取り替えやすくしておく力（クリプトアジリティ）の価値が一段と上がりました。",
+   "sources": [
+    {
+     "name": "OpenAI：Joint statement from OpenAI and Anthropic on recent advances in cryptography（2026-12-05）",
+     "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+    },
+    {
+     "name": "CyberScoop（2026-12-06）",
+     "url": "https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/"
+    },
+    {
+     "name": "TechCrunch（2026-12-05）",
+     "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+    }
+   ]
+  },
+  {
+   "id": "teamcity-auth-bypass",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月4日（米国）",
+   "title": "開発ツールTeamCityに認証回避の脆弱性。公表の翌日には攻撃の試み",
+   "levels": {
+    "hs": {
+     "lead": "ソフトを自動で組み立てる工場のような道具に穴が見つかり、公表の次の日にはもう狙われ始めました。",
+     "body": "<p>TeamCityは、プログラムを自動で組み立てて検査する「ソフト工場」のような道具です。工場には「作業員（ビルドエージェント）」がいて、合い言葉（秘密の鍵）を受け取って作業します。</p><p>今回の穴を使うと、外の人が作業員になりすまして、合い言葉を盗んだり、できあがった製品をこっそりすり替えたりできてしまいます。修正版が出ているので、使っている会社はすぐ更新が必要です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "JetBrainsはTeamCity On-Premisesの認証回避（CVE-2026-136858、CVSS 9.1）を修正。watchTowrは公表の約1日後に悪用の試みを観測しました。",
+     "body": "<ul><li>アカウント不要で、HTTP(S)でサーバーに届けば攻撃できる。既存のビルドエージェントになりすまし、ビルドの横取り、エージェントに渡すシークレットの取得、成果物の改ざんが可能。</li><li>On-Premisesの全バージョンが影響。修正版は2026.1.7／2026.2.3／2026.3。TeamCity Cloudは自動で更新済み。</li><li>すぐ再起動できない場合は、2021.2以降向けのセキュリティパッチプラグインがある。</li><li>攻撃にはエージェントIDを推測する必要があるが、watchTowrは大きな障壁ではないとしている。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CVE-2026-136858（CVSS 9.1、Authentication Bypass）。修正：2026.1.7／2026.2.3／2026.3、または単体パッチプラグイン。",
+     "body": "<ul><li>暫定策：リバースプロキシ等で /app/agents 配下へのリクエストを既知のエージェントIPに限定。</li><li>JetBrainsはIoCを公開。ビルドログ、エージェント登録、成果物のハッシュを点検し、エージェントに渡していたシークレット（デプロイ鍵、クラウド資格情報、署名鍵）はローテーションを検討。</li><li>同じ攻撃者はPAN-OSへの攻撃にも関与していたとwatchTowrは報告（SecurityWeek）。</li><li>7月のTeamCityの重大脆弱性CVE-2026-63077は公表約1週間後にCISA KEV入りしており、本件も追加の可能性に注意（12月6日時点、KEV追加の報道は未確認）。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：CI/CDはソフトの供給網の要で、ここが乗っ取られると「正規の署名付きの不正な製品」が出回りかねません。パッチ適用に加え、エージェントに渡している秘密の洗い出しまでが対応の範囲です。",
+   "sources": [
+    {
+     "name": "SecurityWeek：JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+     "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/amp/"
+    },
+    {
+     "name": "Help Net Security（2026-12-03）",
+     "url": "https://www.helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed/"
+    }
+   ]
+  },
+  {
+   "id": "device-code-phishing",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月3日（米国）",
+   "title": "「デバイスコード」を悪用したフィッシング。305組織のMicrosoft 365に攻撃者の端末が登録される",
+   "levels": {
+    "hs": {
+     "lead": "パスワードを盗まずに、「この機械を登録していいですか？」の確認を本人に押させて乗っ取る手口が広がっています。",
+     "body": "<p>テレビやゲーム機でアカウントにログインするとき、画面に出た短いコードをスマホで入力することがあります。これが「デバイスコード認証」です。</p><p>攻撃者は「秘密保持契約の書類です」といった偽のメールで、このコードを本人に入力させます。すると攻撃者のパソコンが「本人の正式な機械」として登録されてしまいます。いったん登録されると、パスワードを変えても入り続けられるのが怖いところです。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Huntressは11月、Entra IDの305組織で攻撃者の端末登録468件（326アカウント）を観測したと12月3日に報告しました。",
+     "body": "<ul><li>流れ：偽のNDA（Adobe保護をうたう）→ 利用者がデバイスコードを承認 → 攻撃者がMicrosoft Authentication Broker向けのトークンを取得 → 別IPから端末を登録。</li><li>端末登録でPrimary Refresh Token（PRT）を得るため、パスワードを変えても残り、「登録済み端末」を求める条件付きアクセスも通ってしまう。</li><li>端末名は「MH-」＋16桁の英大文字16進数。家庭用回線のプロキシ経由で、1つのIPは最大2件の被害者にしか使われていなかった。</li><li>対処：不審な端末を削除→セッション失効→資格情報のリセット。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "痕跡：OSビルド10.0.19041.928（ROADtoolsの既定値）、ハードウェアID無し、MH-命名。攻撃者は特定されていません。",
+     "body": "<ul><li>予防：端末の登録・参加を許す利用者と台数を制限し、端末登録にMFAを必須化。Entra ID P1以上なら条件付きアクセスでデバイスコードフローをブロック。</li><li>ハンティング：Entraの監査ログ・サインインログで上記ビルド番号やMH-名、Huntressが公開したIPを検索。</li><li>Huntressは命名やツールが異なる関連活動を3系統確認（1つはGraphSpyに類似）。同種の手口はMicrosoftが2025年2月にStorm-2372として報告済み。</li><li>Defender連携していた36組織の被害者47人のうち、Defenderがインシデントを上げたのは25人分。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：MFAを入れていても「本人が承認してしまう」型の攻撃は防げません。デバイスコードを業務で使っていないなら、止めてしまうのが最も確実です。",
+   "sources": [
+    {
+     "name": "Huntress（2026-12-03）",
+     "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+    },
+    {
+     "name": "Help Net Security（2026-12-04）",
+     "url": "https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/"
+    }
+   ]
+  },
+  {
+   "id": "uk-ransom-ban",
+   "tag": "海外政策",
+   "hot": false,
+   "date": "2026年12月3日（英国）",
+   "title": "英国、公的機関と重要インフラのランサムウェア身代金支払いを禁止へ",
+   "levels": {
+    "hs": {
+     "lead": "データを人質に取る犯罪に、英国は「病院や学校は身代金を払ってはいけない」というルールで対抗します。",
+     "body": "<p>ランサムウェアは、会社や病院のデータを勝手に暗号で鍵をかけ、「戻してほしければお金を払え」と脅す犯罪です。払う人がいるからもうかり、犯罪が増えます。</p><p>英国政府は、病院・自治体・学校などの公的機関や、発電所・交通などの重要インフラに、身代金の支払いを禁止すると発表しました。犯人の「商売」を成り立たなくさせるのがねらいです。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "英内閣府は12月3日、公的機関と重要インフラ事業者の身代金支払いを禁止し、中・大企業には被害報告を義務づける方針を発表しました。",
+     "body": "<ul><li>対象：病院、自治体、学校などの公的機関と、発電所・交通拠点などの重要インフラ（CNI）事業者。</li><li>中・大規模の民間企業はランサムウェア被害の政府への報告が義務に。小規模事業者は任意報告を推奨。</li><li>中小企業がNCSCのサービスを使えるよう9,000万ポンドを投じる。</li><li>法制化は国王演説で示された国家安全保障法案（National Security Bill）で進める。詳細は今後の「National Cyber Action Plan」で示す。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "支払い禁止はデータ窃取のみの恐喝にも及ぶと報じられ、違反には罰金などの制裁が想定されています（Help Net Security）。",
+     "body": "<ul><li>英政府はサイバー攻撃の損失を年間約150億ポンドと推計。</li><li>RUSIの2025年4月の報告は、攻撃者の多くは機会主義的で英国の被害者は世界の一部にすぎないため、禁止だけでは攻撃が大きく減らない可能性を指摘。</li><li>効果は、被害組織への支援と他国の追随しだいとの見方がある。</li><li>日本の組織にとっても、英国拠点や英国の公的機関との取引がある場合は、インシデント対応計画（支払い判断・報告フロー）の見直し対象になる。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：支払いを禁じれば、払えない側はバックアップと復旧力で耐えるしかありません。「払わずに戻せる」準備（オフラインバックアップと復旧訓練）が、規制の有無にかかわらず本命の対策です。",
+   "sources": [
+    {
+     "name": "GOV.UK：Cabinet Office プレスリリース（2026-12-03）",
+     "url": "https://www.gov.uk/government/news/government-to-make-uk-hardest-place-in-the-world-to-conduct-ransomware-cyber-attacks-by-introducing-first-of-its-kind-ban"
+    },
+    {
+     "name": "Help Net Security（2026-12-03）",
+     "url": "https://www.helpnetsecurity.com/2026/12/03/uk-ransomware-payments-ban/"
+    }
+   ]
+  }
+ ]
+}
