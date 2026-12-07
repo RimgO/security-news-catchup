@@ -1,0 +1,253 @@
+{
+ "date": "2026-12-08",
+ "title": "2026年12月8日号",
+ "summary": "MicrosoftのExchange（OWA）に修正前の脆弱性が悪用され、CISAが12月10日までの対応を求めています。Edgeも2027年3月15日からP-256の認証局を信頼しない方針を示し、Webの証明書の入れ替えが本格化します。",
+ "articles": [
+  {
+   "id": "exchange-owa-xss-kev",
+   "tag": "脆弱性",
+   "hot": true,
+   "date": "2026年12月6〜7日（米国）",
+   "title": "Exchange Serverのメール画面（OWA）に悪用中の脆弱性。修正版はまだ無く、緩和策の確認を",
+   "levels": {
+    "hs": {
+     "lead": "会社のメールをブラウザで読む画面に弱点があり、細工したメールを開くだけで、なりすましでメールを読まれたり送られたりするおそれがあります。",
+     "body": "<p>多くの会社は、自社のサーバーでMicrosoftの「Exchange」というメールの仕組みを動かし、社員はブラウザの「Outlook on the web（OWA）」でメールを読みます。この画面に弱点が見つかり、すでに攻撃に使われていることが分かりました。</p><p>たとえるなら、郵便受けに届いた手紙を開いた瞬間、手紙に仕込まれた「操り糸」で本人のふりをされ、ほかの手紙を読まれたり勝手に手紙を出されたりするようなものです。まだ根本的な直し（修正版）は出ておらず、Microsoftは応急処置（緩和策）を案内しています。</p>",
+     "fig": [
+      "細工したメール → OWAで開く → 本人になりすまして読み書き",
+      "flow"
+     ]
+    },
+    "it": {
+     "lead": "クロスサイトスクリプティング（XSS）の脆弱性で、認証なしで送れるメールから、閲覧者のブラウザでスクリプトが動きます。",
+     "body": "<ul><li>対象：オンプレミスのExchange Server Subscription Edition（SE）の全更新レベル。Exchange Onlineは対象外。サポートが終わったExchange 2016／2019も影響を受けるとMicrosoftは説明。</li><li>Microsoftは12月6日に公表し「悪用を検知した」と記載。CISAは12月7日にKEV（悪用が確認された脆弱性の一覧）に追加。</li><li>恒久的な修正版の公開日は未定。緩和策は、自動で適用される「Emergency Mitigation（EM）サービス」か、手動ツール「EOMT」。</li><li>注意：IEやEdgeのIEモードでOWAを開くと緩和策が効かない（IEがContent Security Policyに対応していないため）。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "要点",
+      "head": [
+       "項目",
+       "内容"
+      ],
+      "rows": [
+       [
+        "CVE",
+        "CVE-2026-145693"
+       ],
+       [
+        "種類",
+        "XSS（OWA）／なりすまし"
+       ],
+       [
+        "KEV追加",
+        "2026年12月7日"
+       ],
+       [
+        "米連邦機関の対応期限",
+        "2026年12月10日"
+       ],
+       [
+        "修正版",
+        "未公開（緩和策のみ）"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "CVE-2026-145693（CWE-79）。KEVの記載では、未認証の攻撃者が細工メールを送り、OWAで表示したユーザーのセッションでスクリプトを実行し、そのユーザーとしてメールを読み書きできます。",
+     "body": "<ul><li>Microsoft Exchange Team Blog（12/6）：対象はExchange SE（全CU）。緩和策はCVE-2026-42897（2026年5月）と同じもの。EMサービスは2026年6月以降の更新を当てたSEで自動適用。使えない環境はEOMTを実行。</li><li>既知の副作用：OWAの予定表印刷、インライン画像、OWACalendar.Proxyヘルスセットが異常表示、公開カレンダーがHTTP 500。</li><li>ブログのコメント欄には、最新の更新を当てたサーバーでEMサービス／EOMTが緩和策を適用しなかったという利用者報告がある（Microsoftの見解ではない）。適用状況を各サーバーで確認すること。</li><li>KEV：期限は12/10。緩和策の適用とBOD 26-04の指示に従い、緩和できない場合は利用停止。恒久修正が出たら適用。</li><li>OWAをIEモードで開く運用はやめる。インターネットからOWAに直接届く構成なら、公開範囲の見直しも検討。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：修正版が無く、メールを「送るだけ」で始まる攻撃なので、緩和策が本当に効いているかをサーバーごとに確かめることが最優先です。サポート切れのExchange 2016／2019を使い続けている組織は、今回を機に移行かクラウド化の判断を急ぐべきでしょう。",
+   "sources": [
+    {
+     "name": "Microsoft Exchange Team Blog：Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693（2026-12-06）",
+     "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+     "name": "CISA：CISA Adds One Known Exploited Vulnerability to Catalog（2026-12-07）",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"
+    },
+    {
+     "name": "CIRCL：KEVカタログ CVE-2026-145693 の写し",
+     "url": "https://vulnerability.circl.lu/known-exploited-vulnerabilities-catalog/8ed4dfca-2c67-471b-8236-60693b01d6f6"
+    }
+   ]
+  },
+  {
+   "id": "edge-p256-ca-distrust",
+   "tag": "速報",
+   "hot": false,
+   "date": "2026年12月4日（米国）",
+   "title": "EdgeもChromeに続き、2027年3月15日から「P-256」の認証局を信頼しない方針。新規証明書の約3割に影響",
+   "levels": {
+    "hs": {
+     "lead": "ChromeだけでなくMicrosoftのEdgeも、古い種類の「身分証明の印鑑」を使う証明書を、2027年3月から信用しないと発表しました。",
+     "body": "<p>Webサイトは「このサイトは本物です」という証明書を見せて、ブラウザに信用してもらっています。証明書には、発行元（認証局）の印鑑が押されています。EdgeはChromeと同じく、この印鑑が「P-256」という種類のものだと、2027年3月15日ごろから警告画面を出す予定です。</p><p>たとえるなら、学校が「この形の判子が押された通行証は来年3月から使えません」と決めたようなものです。サイトを運営する人は、それまでに新しい通行証に取り替える必要があります。見る人は、ふだん通りブラウザを最新にしておけば大丈夫です。</p>",
+     "fig": [
+      "サイトの証明書 → 発行元の印鑑（CAの鍵）→ ブラウザが確認",
+      "hndl"
+     ]
+    },
+    "it": {
+     "lead": "Edgeのブログによると、証明書チェーンのどこかにECDSA P-256鍵の認証局（CA）があると、全画面の警告が出るようになります。WebView2を使うアプリも対象です。",
+     "body": "<ul><li>EdgeはNSAの12月2日の勧告を理由に挙げ、2027年3月15日までに変更する予定。</li><li>サイト運営者がすること：中間CAやルートを含めて、チェーン上のCA鍵の種類を確認。P-256があれば、別の方式のCAから証明書を取り直す。</li><li>あわせて、サーバー自身の鍵もP-256から移し、鍵交換はハイブリッド方式（X25519MLKEM768）を今すぐ有効にするよう推奨。</li><li>Edgeは2027年前半に、耐量子の認証に向けたMerkle Tree Certificates（MTC）への対応も進める。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "2026年11月に発行されたTLS証明書（ctlogs.devの集計）",
+      "head": [
+       "項目",
+       "値"
+      ],
+      "rows": [
+       [
+        "新規証明書の総数",
+        "約6億2,930万枚"
+       ],
+       [
+        "P-256鍵のCA（64個）が発行した割合",
+        "27.5%"
+       ],
+       [
+        "最大の発行元",
+        "Google Trust Services WE1（約1億2,840万枚）"
+       ],
+       [
+        "耐量子鍵の証明書",
+        "0枚"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "Edgeは「ECDSA P-256鍵のCAにチェーンするサイト証明書を信頼しない」とし、CNSA 1.0（RFC 9151）準拠のCAを推奨。CT集計では、2027年3月15日以降も有効なP-256 CA配下の証明書が約336万枚残っています。",
+     "body": "<ul><li>Microsoft Edge Blog（12/4付）：対象はEdgeとWebView2。詳細は2027年前半にEdgeのリリースノートとM365メッセージセンターで案内。</li><li>ctlogs.dev（CTログ集計、12/3公開・12/7更新）：11月の新規証明書のうちP-256 CA 64個の発行分は27.5%（約1億7,323万枚）。3月15日以降も有効なP-256 CA配下の約336万枚の98.5%はAmazon Trust Services。</li><li>同集計では、Microsoftのルートプログラムに含まれるP-256のルート鍵は4つ。リーフ鍵もP-256が50.8%、RSA-2048が39.4%と、量子に弱い方式が大半。</li><li>実務：CT監視やCBOMでチェーン上の鍵種別を棚卸し。ACMEクライアントの既定値（Certbot 2.0以降はP-256）にも注意。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：ChromeとEdgeがそろったことで、P-256 CAの不信任は事実上のWeb全体の期限になりました。自動更新の証明書でも、どのCA・どの中間証明書から出ているかは運営者が確かめないと分かりません。",
+   "sources": [
+    {
+     "name": "Microsoft Edge Blog：Post-quantum certificate changes coming to Microsoft Edge（2026-12-04）",
+     "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+    },
+    {
+     "name": "ctlogs.dev：Chrome will stop trusting P-256 CAs（2026-12-03、12-07更新）",
+     "url": "https://ctlogs.dev/blog/post-quantum-tls-certificates"
+    }
+   ]
+  },
+  {
+   "id": "bitcoin-consortium-nsa",
+   "tag": "金融",
+   "hot": false,
+   "date": "2026年12月3〜4日（米国）",
+   "title": "ビットコイン業界団体、NSAに「暗号の弱点の情報を開発者にも共有を」と要望",
+   "levels": {
+    "hs": {
+     "lead": "「今の暗号に弱点が見つかった」という米政府の呼びかけを受け、ビットコインの安全を守る業界の団体が「中身を私たちにも教えて」と求めました。",
+     "body": "<p>米国の情報機関NSAは12月2日、AI企業が見つけた暗号の弱点などを理由に、新しい暗号（耐量子暗号）への引っ越しを「すぐに」急ぐよう呼びかけました。ただ、どの暗号のどんな弱点かは公表していません。</p><p>ビットコインは、世界中のお金のやり取りを支える仕組みとして使われています。そこで業界団体は「弱点の情報は、ビットコインを守る人たちにも、ほかの大事な仕組みを守る人と同じ条件で伝えてほしい」と求めました。中身が分からないと、どこを直せばよいかも決められないからです。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "ビットコインは楕円曲線secp256k1の署名を使っており、公開鍵暗号に依存しています。業界団体は「理論上の弱体化と実際の攻撃は別問題」としつつ、責任ある開示の経路で情報を共有するよう求めました。",
+     "body": "<ul><li>NSAの12/2の発表：国家安全保障システムの持ち主・ベンダーに耐量子暗号への移行の即時加速を要請。理由に、AI企業（Frontier SI companies）からの責任ある開示を挙げた。社名や対象アルゴリズムは非公表。</li><li>NSAが挙げた行動：暗号の依存関係の棚卸し、ファームウェア署名やハードウェアの信頼の起点を優先して耐量子化、調達でCNSA 2.0を指定、暗号を差し替えられる設計（クリプトアジリティ）。</li><li>Bitcoin Security Consortium（7月発足）はXで「ビットコインは世界で頼られる金融インフラ」とし、発見を研究者・開発者・事業者に適切な経路で共有するよう要望（Blockonomi）。</li><li>報道によれば、同団体は公開情報の範囲ではsecp256k1やSHA-256への実用的な攻撃は存在しないとも述べている。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "NSAの勧告（\"Immediate Actions to Push Toward Post-Quantum\"）は具体的な対象を示していません。公開鍵の露出が残る資産を抱えるビットコインでは、移行方式（BIPでの耐量子署名の導入など）の議論に直結します。",
+     "body": "<ul><li>NSAのプレスリリースは「敵対者はすでに暗号化情報を収集し、後で解読しようとしている」（Harvest Now, Decrypt Later）と明記。期限は示さず「直ちに」。</li><li>同団体の主張：理論上の弱体化と実際の攻撃は別。ただし、重要インフラの防御者と同じ条件での情報共有を求める。</li><li>参考：BlackRockやCoinbaseなどが支援する団体と報じられている（BigGo）。会員構成は一次情報で確認できていない。</li><li>金融機関の実務：暗号資産のカストディ、署名鍵の管理、HSMのファームウェア署名方式を棚卸しの対象に含める。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：弱点の中身を伏せたまま移行を急がせると、ビットコインのように政府の調整の外にある重要な仕組みが取り残されかねません。一方、詳細を広く公開すると悪用の手がかりにもなります。誰にどこまで伝えるかという「開示のルール」づくりが、AI時代の新しい課題になっています。",
+   "sources": [
+    {
+     "name": "NSA：NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation（2026-12-02）",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    {
+     "name": "Blockonomi：Bitcoin Security Consortium responds to NSA post-quantum cryptography guidance（2026-12-03）",
+     "url": "https://blockonomi.com/bitcoin-security-consortium-responds-to-nsa-post-quantum-cryptography-guidance/"
+    },
+    {
+     "name": "BigGo ファイナンス：ビットコイン業界連合、NSAに警告根拠の公開を要求",
+     "url": "https://finance.biggo.jp/news/cddded69-595a-4503-ae24-07578518e288"
+    }
+   ]
+  },
+  {
+   "id": "jp-leaks-109cinemas-kumamoto",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月4〜5日",
+   "title": "109シネマズで会員約170万件、熊本市のふるさと納税で約7.2万人の情報漏えいのおそれ",
+   "levels": {
+    "hs": {
+     "lead": "映画館チェーンのサイトと、ふるさと納税の仕事を受けた会社から、たくさんの人の個人情報がもれたおそれがあると発表されました。",
+     "body": "<p>109シネマズは、公式サイトに不正に入り込まれ、ポイント会員約170万件の名前や住所、メールアドレス、パスワードなどが外にもれた可能性が高いと発表しました。</p><p>熊本市では、ふるさと納税の仕事を任せていた会社の社員が、取引先のふりをした偽の書き込みのリンクからログインしてしまい、仕事用チャットをのぞかれました。チャットでやり取りしていた寄附者約7万2,000人分の情報が見られたおそれがあります。合言葉（パスワード）を他のサイトと同じにしている人は、すぐ変えましょう。</p>",
+     "fig": [
+      "偽のリンク → ログイン情報を盗む → チャットの中身をのぞく",
+      "flow"
+     ]
+    },
+    "it": {
+     "lead": "片方はWebサイトへの直接の不正アクセス、もう片方は委託先のビジネスチャットがフィッシングで乗っ取られた事案です。",
+     "body": "<ul><li>109シネマズ（東急レクリエーション、12/5第2報）：12月1日未明に不正アクセスを検知し、チケット販売を含む全Webサービスを停止。漏えいの可能性：会員番号・ログインID・氏名・生年月日・性別・住所・電話番号・メールアドレス・パスワード。決済情報は含まれないとしている。</li><li>熊本市（12/4更新）：委託先の株式会社サイバーレコードの社員が、取引先を装った投稿内のURLからログインし認証情報を窃取された。熊本県の同様の事案（12/1公表）を受けた発表。</li><li>利用者の対策：同じパスワードを使い回していたら変更。不審なメール・SMSのURLは開かない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "109シネマズの発表はパスワードの保存形式に触れていません。熊本市の事案は、チャット上に個人情報を置く運用そのものが被害を広げた例です。",
+     "body": "<ul><li>109シネマズ：約170万件は12/2公表分とは別件数。パスワードの保存形式が不明なため、利用者側はリスト型攻撃を想定した変更が必要。運営側は認証の強化（多要素認証、漏えいパスワードの照合）を。</li><li>熊本市：寄附者の氏名・住所・電話・メール・生年月日など、範囲は寄附者ごとに異なる。件数・範囲は精査中で変わる可能性。</li><li>委託先管理の論点：SaaS型チャットのSSO・多要素認証の必須化、個人データをチャットに貼らない運用ルール、委託契約での監査条項。</li><li>JPCERT/CCは10月の注意喚起で、保存期間を過ぎたデータの削除や非公開システムの点検も推奨している。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：どちらも「入り口」は特別な技術ではなく、Webサービスの守りや一人のログインです。委託先のチャットに個人情報がそのまま置かれていたことは、委託元が契約と運用の両方で確かめるべき点です。",
+   "sources": [
+    {
+     "name": "東急レクリエーション：109シネマズ 不正アクセスに関するお知らせ（第2報、2026-12-05）",
+     "url": "https://www.tokyu-rec.co.jp/news/6102/"
+    },
+    {
+     "name": "熊本市：ふるさと納税 委託事業者への不正アクセスについて（2026-12-04更新）",
+     "url": "https://www.city.kumamoto.jp/kiji00374124/index.html"
+    }
+   ]
+  },
+  {
+   "id": "nestle-ransom-claim",
+   "tag": "速報",
+   "hot": false,
+   "date": "2026年12月7日（欧州）",
+   "title": "ネスレがサイバー攻撃の可能性を調査。攻撃グループが8,000万ドルを要求と報道",
+   "levels": {
+    "hs": {
+     "lead": "食品大手ネスレに対し、攻撃者が多額のお金（身代金）を払うよう要求したと報じられました。ネスレは調査中です。",
+     "body": "<p>スイスの食品大手ネスレは、サイバー攻撃を受けた可能性があるとして調べています。報道によると、攻撃グループは社内のデータを盗んだと主張し、8,000万ドルを暗号資産で払うよう求めています。</p><p>ただし、ネスレは被害があったかどうかも、身代金を払うかどうかもまだ明らかにしていません。「盗んだ」という主張がうそのこともあるので、続報を待つ必要があります。会社は、事業はふだん通り続けていると説明しています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "ネスレは「調査中でコメントできる段階にない」とし、通常どおり事業を続け、外部の専門家を入れたと説明しています。",
+     "body": "<ul><li>Bloombergによると、要求したのは「Emperador」を名乗るグループで、先月の建材大手Holcimへの攻撃にも関与したとされる。</li><li>盗んだと主張するのは「内部データ」で、内容や量は不明。要求はビットコインかMoneroでの支払い（Decrypt）。</li><li>最初に報じたのはcyberattaque.orgで、ネスレは侵害も身代金要求も認めていない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "現時点で確認できるのは、ネスレが「潜在的なサイバーセキュリティ事案」を調査しているという点だけです。データ窃取の範囲・手口は未公表です。",
+     "body": "<ul><li>ネスレの声明（Decrypt経由）：\"The investigation is ongoing, and we are not in a position to comment at this time.\"</li><li>要求額8,000万ドル、BTCまたはXMR。グループ名Emperador（Bloomberg経由）。</li><li>サプライチェーン：取引先や委託先は、ネスレを装ったフィッシングや請求書詐欺に注意。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：攻撃者側の主張だけが先に広まる「暴露予告」型の事案は、事実の確認まで時間がかかります。続報で、侵害の有無と経路が明らかになるかを見守ります。",
+   "sources": [
+    {
+     "name": "CTV News（AFP）：Nestlé probing possible cyberattack after hackers demand US$80M（2026-12-07）",
+     "url": "https://ctvnews.ca/world/article/nestle-probing-possible-cyberattack-after-hackers-demand-us80m"
+    },
+    {
+     "name": "Decrypt（2026-12-07）",
+     "url": "https://decrypt.co/384761/nestle-probes-breach-hackers-demand-80-million-bitcoin-monero"
+    }
+   ]
+  }
+ ]
+}
