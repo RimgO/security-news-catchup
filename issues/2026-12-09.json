@@ -1,0 +1,252 @@
+{
+ "date": "2026-12-09",
+ "title": "2026年12月9日号",
+ "summary": "HashiCorpの開発用システムに侵入があり、署名の鍵が持ち出された可能性があります。Microsoftの12月の更新、暗号資産の耐量子化の具体案、国内SaaS管理サービスからの認証情報流出も取り上げます。",
+ "articles": [
+  {
+   "id": "hashicorp-ci-signing-keys",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月5〜7日（米国）",
+   "title": "HashiCorpの開発用システムに侵入。署名・配布の鍵が持ち出された可能性、Terraformなどの自動更新は一時停止を",
+   "levels": {
+    "hs": {
+     "lead": "クラウドの設定に広く使われるソフト「Terraform」や「Vault」の開発元で、ソフトに押す「本物のはんこ」が盗まれたかもしれない事件が起きました。",
+     "body": "<p>HashiCorp（IBM傘下）は、ソフトを組み立てて配る仕組みに不審な動きがあったと発表しました。盗まれた可能性があるのは、ソフトが本物であることを示す「署名」の鍵や、配布サイトに置くための合言葉です。</p><p>たとえるなら、お菓子工場の「公式シール」と「お店への納品パス」が盗まれたかもしれない状態です。今のところ、配られたお菓子（公開済みのソフト）に毒が入った証拠は見つかっていません。ただ、次に出てくる「新しいお菓子」が偽物かもしれないので、しばらくは勝手に新しいものへ入れ替えない（自動更新を止める）よう呼びかけられています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "ソフトウェアサプライチェーン攻撃の典型で、CI（自動ビルド）からリリース署名鍵やトークンが流出した可能性があります。",
+     "body": "<ul><li>HashiCorpは12月5日に不審な活動を確認し、12月7日にセキュリティ情報HCSEC-2026-64を公表。ビルド・署名・配布に使う認証情報への不正アクセスの可能性を調査中で、影響した認証情報を特定して入れ替えている。</li><li>公開済みのコミュニティ版・エンタープライズ版が改ざんされた証拠は「現時点で見つかっていない」。調査中は新しいリリースを制限。</li><li>調査したAikidoによると、ボット用アカウント2つが使われ、Vault、Consul、Packer、AWS／Google Cloud／Azure向けTerraformプロバイダーなど12リポジトリに不正なブランチが作られた。少なくとも6リポジトリで秘密情報が持ち出されたとみられる。</li><li>利用者の対応：ロックファイルでバージョンを固定、公式の配布経路から入手、しばらく自動アップグレードを止め、ログを確認する。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "要点",
+      "head": [
+       "項目",
+       "内容"
+      ],
+      "rows": [
+       [
+        "公表",
+        "HCSEC-2026-64（2026年12月7日）"
+       ],
+       [
+        "検知",
+        "2026年12月5日"
+       ],
+       [
+        "公開済みリリースの改ざん",
+        "見つかっていない（調査中）"
+       ],
+       [
+        "新規リリース",
+        "調査中は制限"
+       ],
+       [
+        "利用者の対応",
+        "バージョン固定・自動更新を一時停止・ログ確認"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "HCSEC-2026-64。Aikidoの分析では、本番／ステージングのリリース署名鍵、署名サービスSignoreの認証情報、Artifactory、Terraform Registry同期トークン、GitHub App秘密鍵などが流出候補です。",
+     "body": "<ul><li>Aikido（12/7公開、12/8更新）：使われたボットは <code>hc-github-team-secure-vault-core</code> と <code>hashibot-web</code>。秘密情報の持ち出しを確認したのは terraform-provider-azurerm／google／aws、vault、dev-portal、packer の6件（terraform-provider-hcpも可能性大）。社内CI用Vaultへのログインは失敗。既定・リリースブランチやリリース本体に悪性コードは未確認。</li><li>流出候補（Aikido）：上記のほか Vercel APIトークン、Azureサービスプリンシパル、AWSのCI用アクセスキー、Slack／Jira／TeamCityの認証情報など。最大のリスクは「次のリリース」。</li><li>HashiCorpが示したIoC：IP 154.192.25[.]245、32.197.127[.]15、84.75.40[.]249、ドメイン euploading[.]com、app.lhr[.]life。</li><li>対策：<code>.terraform.lock.hcl</code> をコミットして固定。Dependabot／Renovate、<code>terraform init -upgrade</code>、<code>latest</code> タグによる更新を保留。12月5日以前に公開されたパッケージを使い、チェックサムを確認。新リリースはタグ・変更履歴・告知がそろうかを確かめる。dev-portalの導入手順は別の情報源と照合。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：署名鍵が盗まれると「正しく署名された偽物」が作れるため、署名の検証だけでは守り切れません。HashiCorpが鍵の入れ替え完了を告げるまで、更新は人の目で確かめてから入れるのが安全です。自社のCIでも、ボット用アカウントの権限とトークンの保管場所を見直す良い機会です。",
+   "sources": [
+    {
+     "name": "HashiCorp：HCSEC-2026-64 Security update regarding HashiCorp CI systems（2026-12-07）",
+     "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
+    },
+    {
+     "name": "Aikido：Stolen HashiCorp release keys（2026-12-07、12-08更新）",
+     "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+    },
+    {
+     "name": "innovatopia：HashiCorpのCIで不審な活動（2026-12-08）",
+     "url": "https://innovatopia.jp/cyber-security/cyber-security-news/122664/"
+    }
+   ]
+  },
+  {
+   "id": "ms-patch-tuesday-2026-12",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月8日（米国）／9日（日本）",
+   "title": "Microsoftの12月の月例更新。悪用中のExchange脆弱性は今回も修正されず、.NETには深刻度9.8の欠陥",
+   "levels": {
+    "hs": {
+     "lead": "毎月恒例のWindowsなどの「まとめて修理の日」ですが、すでに悪用されているメールサーバーの弱点は今回も直りませんでした。",
+     "body": "<p>Microsoftは毎月第2火曜日（日本では水曜日の朝）に、たくさんの弱点をまとめて直す更新を配ります。12月分は1,300件を超える大型の修理でした。</p><p>ただし、前号で紹介した会社のメール画面（Exchange）の弱点は、まだ本当の修理が用意できず、応急処置のままです。パソコンの更新はいつもどおり早めに、会社のメールサーバーは応急処置が効いているか確認、という二本立てになります。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "悪用が確認された脆弱性は2件（Exchange ServerとAzure API Management）で、Exchangeは緩和策のみの状態が続きます。",
+     "body": "<ul><li>CyberScoopの集計で1,329件（Windows 811件、Office 220件、SQL Server 104件など）。報道により件数の数え方に差がある。</li><li>悪用が確認されたもの：CVE-2026-145693（Exchange ServerのOWA、なりすまし）とCVE-2026-139934（Azure API Management、権限昇格）。Exchangeの恒久的な修正は今回含まれていない。</li><li>事前に公開されていたもの：CVE-2026-135312（Windowsナレーター）、CVE-2026-20961（Microsoft Entra Connect、権限昇格）。</li><li>.NET FrameworkのCVE-2026-142748は深刻度9.8。ASP.NETを動かすIISに、認証なしでHTTP要求1回で任意のコードを実行できる。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "注目のCVE",
+      "head": [
+       "CVE",
+       "製品",
+       "状況"
+      ],
+      "rows": [
+       [
+        "CVE-2026-145693",
+        "Exchange Server（OWA）",
+        "悪用中・修正版なし（緩和策）"
+       ],
+       [
+        "CVE-2026-139934",
+        "Azure API Management",
+        "悪用中"
+       ],
+       [
+        "CVE-2026-142748",
+        ".NET Framework（IIS）",
+        "CVSS 9.8・認証不要のRCE"
+       ],
+       [
+        "CVE-2026-20961",
+        "Entra Connect",
+        "事前公開・権限昇格"
+       ],
+       [
+        "CVE-2026-135312",
+        "Windows ナレーター",
+        "事前公開"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "最優先はIIS＋ASP.NET（.NET Framework）を外部公開しているWindows Serverへの適用と、Exchange SEの緩和策維持です。",
+     "body": "<ul><li>CVE-2026-142748（CVSS 9.8）：Searchlight CyberのAdam Kues氏が報告。メモリ破壊ではなくロジックの欠陥で、Windows Server 2012〜2025が対象。詳しい解説は伏せられ、緩和策はCloudflareとAkamaiに共有済み（CyberScoop）。</li><li>CVE-2026-20961：Action1のJack Bicer氏は「オンプレミスのアカウント権限をクラウド管理者の権限に変える」と指摘。現時点で悪用は未確認。</li><li>CVE-2026-145693：CISA KEVの対応期限は12/10。EMサービス／EOMTの緩和策が実際に効いているかをサーバーごとに確認（前号参照）。</li><li>Microsoftのリリースノートは、悪用2件の攻撃者・標的・手口を示していない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：件数が多すぎて全部は追えないので、「悪用中」「認証不要で外から届く」「事前公開」の3条件で優先度を付けるのが現実的です。今月はIISで動くASP.NETアプリを持つ組織が最優先です。",
+   "sources": [
+    {
+     "name": "CyberScoop：Microsoft December Patch Tuesday covers 1,329 vulnerabilities（2026-12-08）",
+     "url": "https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/"
+    },
+    {
+     "name": "TechTargetジャパン：今朝の情シスニュース（2026-12-08）",
+     "url": "https://techtarget.itmedia.co.jp/tt/article/2612/08/2000003813/"
+    }
+   ]
+  },
+  {
+   "id": "bitcoin-zcash-pqc-plans",
+   "tag": "研究",
+   "hot": false,
+   "date": "2026年12月4〜8日",
+   "title": "暗号資産でも耐量子化が具体化。ビットコイン開発者が新しい署名方式の設計を示し、Zcashは移行案を99.5%超で支持",
+   "levels": {
+    "hs": {
+     "lead": "ビットコインなどの暗号資産は「電子の署名」でお金の持ち主を確かめています。将来の量子コンピュータに備えて、その署名を作り替える計画が動き出しました。",
+     "body": "<p>今のビットコインの署名は、強力な量子コンピュータができると破られるおそれがあります。そこで開発者たちは、「ハッシュ」という、量子コンピュータでも崩しにくい仕組みだけで作る署名（SHRINCS）を中心にした新しい「お財布の形」を提案しました。</p><p>別の暗号資産Zcashでは、持ち主たちの投票で、耐量子の署名をできるだけ早く入れる案がほぼ全員一致で支持されました。鍵を作り替えるには全員の引っ越しが必要なので、早めに準備を始めているのです。</p>",
+     "fig": [
+      "お財布の仕組みはそのまま、署名の「芯」を耐量子に取り替える",
+      "lock"
+     ]
+    },
+    "it": {
+     "lead": "どちらもハッシュベース署名（SHRINCS／SPHINCS系）を軸にしています。ハッシュ関数の安全性だけに頼るため、量子計算機に強いとされます。",
+     "body": "<ul><li>ビットコイン：The Blockによると、Matt Corallo、Pieter Wuille、Antoine Poinsot、Michael Fordの各氏が12月4日にBIP（改善提案）とコードの作成に取り組むと表明し、新しい出力（アドレス）の形を提案。Tapscriptに似たスクリプトをMerkle木に並べる設計。</li><li>中心はハッシュベース署名SHRINCS。任意で楕円曲線P-521の経路も置けるが、その安全性が崩れた場合に無効化できる「Tripwire」規則を付ける。現行のsecp256k1は新設計に使わない。</li><li>Zcash：12月上旬の投票（約163万ZEC）で3案すべてが99.5%超の支持。透明取引にSPHINCS系の耐量子署名を「できるだけ早く」導入、Ironwoodプールの暗号が破られる証拠が出たら取引を一時停止、旧Saplingプールへの入金を停止。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "ビットコイン案はハッシュベース署名SHRINCSを必須経路、P-521を任意の補完とし、Tripwireで後者を切り離せる二重構え。Zcashは透明トランザクションにSPHINCS系を採用する方針です。",
+     "body": "<ul><li>ビットコイン：ウォレットはSHRINCSでの支出経路を必ず持つ必要がある（P-521経路が無効化されても資金が動かせなくならないように）。BIP番号や有効化時期はまだ無い。The BlockのZcash記事は、ビットコイン開発者が2027年1月末の提案を目指していると伝えている。</li><li>業界団体Bitcoin Security Consortium（BlackRock、Fidelity Digital Assets、Coinbase、Strategyなど）は12月7日に支持を表明（前号で同団体のNSAへの要望を紹介）。</li><li>Zcash（Zcash Labsの投票、約163万ZEC）：PQ署名、Ironwoodの停止条件、Sapling入金停止の3案。反対0%、棄権0.04%。Sapling入金停止は99.99%。実装日は未定。</li><li>背景：NSAが前週に国家安全保障システムのPQC移行加速を勧告。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：ブロックチェーンは「全員の合意」がないと暗号を替えられず、古い鍵で眠る資産の扱いも難題です。クリプトアジリティが最も難しい分野の一つが具体的な設計段階に入ったことは、企業システムの移行計画にも参考になります。",
+   "sources": [
+    {
+     "name": "The Block：Bitcoin developers detail post-quantum upgrade（2026-12-08）",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186"
+    },
+    {
+     "name": "The Block：Zcash holders back post-quantum upgrades（2026-12-08）",
+     "url": "https://theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502"
+    }
+   ]
+  },
+  {
+   "id": "josys-applog-saas-credentials",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月4〜8日",
+   "title": "SaaS管理サービスのジョーシスとapplogに不正アクセス。連携先の鍵やパスワードが盗まれたおそれ、再発行を",
+   "levels": {
+    "hs": {
+     "lead": "会社で使うたくさんのクラウドサービスをまとめて管理するサービス2つが攻撃され、各サービスに入るための「合鍵」が盗まれたかもしれません。",
+     "body": "<p>会社では、メールやチャット、会計など何十ものクラウドサービスを使います。それらをまとめて管理する便利なサービスが「ジョーシス」と「applog」です。管理のため、各サービスの合鍵（アクセスキーやパスワード）を預かっています。</p><p>今回はその「合鍵の保管庫」が狙われました。たとえるなら、マンションの管理会社の鍵箱が開けられたような状態です。利用している会社は、合鍵を作り直す（無効化して再発行する）ことが必要です。運営会社を名乗る怪しいメールや電話にも注意しましょう。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "どちらもSaaS管理（SMP）サービスで、API連携用のアクセスキーや認証情報が流出した、またはその可能性があります。",
+     "body": "<ul><li>ジョーシス：11月30日未明〜12月3日11時に不正アクセス。外部アプリとAPI連携するために顧客が登録したアクセスキーが取得された可能性（12月4日公表）。OAuth連携とカスタムスクリプト連携は「現時点で影響なし」、従業員のID・パスワードは盗まれていないとしている。</li><li>applog（オロ）：12月6日に不正アクセスを確認し、12月4日以降に顧客情報の一部が盗まれていたと判明（12月7日公表）。外部サービスのID・パスワード、APIキー、Client Secret、二段階認証の設定情報なども漏えいを確認。サービスは停止中で再開時期は未定。</li><li>共通の対応：連携先サービスの認証情報を無効化・再発行し、各サービスのアクセスログを確認する。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "2社の比較",
+      "head": [
+       "項目",
+       "ジョーシス",
+       "applog"
+      ],
+      "rows": [
+       [
+        "公表日",
+        "12月4日",
+        "12月7日"
+       ],
+       [
+        "不正アクセス期間",
+        "11/30未明〜12/3 11時",
+        "12/4以降（12/6確認）"
+       ],
+       [
+        "流出した情報",
+        "API連携用アクセスキー（可能性）",
+        "認証情報・APIキー・Client Secret等（確認）"
+       ],
+       [
+        "サービス",
+        "一部制限して提供（TechTarget）",
+        "停止中・再開未定"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "SaaS管理基盤は多数のテナントの長期有効な秘密情報を集約するため、1か所の侵害が顧客の各SaaSへの横展開につながります。",
+     "body": "<ul><li>ジョーシス：12/2 14時に確認、12/3 11時に経路遮断。対象顧客と連携アプリは特定済みで個別連絡。12/4から緊急メンテナンスで機能を止め、12/8 12時29分に一部制限付きで再開（TechTargetジャパン）。</li><li>applog：12/6 5時53分ごろ検知、11時52分ごろサービス停止。漏えい確認：組織情報、契約SaaS、利用者のメール・所属・権限、外部サービスの認証情報（ID/PW、APIキー、Client Secret、二段階認証の設定）。個人情報保護委員会への報告と警察への相談を準備。</li><li>対応：対象SaaSでキー／シークレットを失効・再発行し、12月上旬以降のAPI操作・管理者ログインの監査ログを確認。二段階認証の設定情報が漏れた場合は、TOTPのシークレットも再登録する。</li><li>侵入経路はいずれも調査中・未公表。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：「鍵をまとめて預かるサービス」は便利な反面、攻撃者にとっても一石多鳥の標的です。API連携には読み取り専用など最小限の権限を与え、鍵の有効期限を短くしておくと、こうした事件の被害を小さくできます。",
+   "sources": [
+    {
+     "name": "ジョーシス：不正アクセスに関するお知らせ（2026-12-04）",
+     "url": "https://www.josys.com/jp/news/notice-unauthorized-access-20261204"
+    },
+    {
+     "name": "オロ：applogへの不正アクセスによる情報漏えいについて（2026-12-07）",
+     "url": "https://www.oro.com/ja/pressrelease/2026/20261207.html"
+    },
+    {
+     "name": "TechTargetジャパン：今朝の情シスニュース（2026-12-08）",
+     "url": "https://techtarget.itmedia.co.jp/tt/article/2612/08/2000003813/"
+    }
+   ]
+  }
+ ]
+}
