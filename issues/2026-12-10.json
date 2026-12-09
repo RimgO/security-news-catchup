@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-10",
+ "title": "2026年12月10日号",
+ "summary": "前号で触れた.NET Frameworkの深刻な欠陥「NemesIIS」が公表直後から悪用され、CISAは3日以内の対応を求めています。Ciscoのメールゲートウェイの悪用、Steamの耐量子鍵交換対応、国内通販サイト2社の大規模な情報流出も取り上げます。",
+ "articles": [
+  {
+   "id": "nemesiis-aspnet-exploited",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月9日（米国・英国）",
+   "title": "Windowsのウェブサーバー（IIS）を狙う「NemesIIS」が公表直後から悪用。CISAは3日以内の対応を指示",
+   "levels": {
+    "hs": {
+     "lead": "前号で紹介した「深刻度9.8」の弱点が、修理が配られた翌日には実際に攻撃に使われ始めました。",
+     "body": "<p>会社や学校のホームページを動かすWindowsのサーバーに、外から「特別な手紙」を1通送るだけで乗っ取れてしまう弱点が見つかりました。発見者は「NemesIIS（ネメシス）」と名付けています。</p><p>修理（更新）は12月9日朝（日本時間）に配られましたが、その数時間後から悪用が観測されました。家の鍵の欠陥が公表されたら、泥棒もそれを知る、という状態です。更新を入れて、サーバーを再起動するまでが修理です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "脆弱性は.NET FrameworkのASP.NETにあり、IISでASP.NETを有効にしているだけで影響を受けます。",
+     "body": "<ul><li>CVE-2026-142748（CVSS 9.8）。認証なしで、HTTP要求1回で任意のコードを実行できるコードインジェクション。メモリ破壊ではなくロジックの欠陥。</li><li>対象は.NET Framework（ASP.NET）。ASP.NET Core と .NET 5 以降は対象外。初期設定のIIS＋ASP.NETで再現したと発見者は説明。</li><li>Exchange Server は認証なしでRCEに至り、SharePoint Server はサイト編集権限のあるアカウントが必要（発見者の検証環境での結果）。</li><li>Microsoftは更新の適用後にサーバーの再起動を推奨。すぐ適用できない場合の暫定策としてAzure WAFのルールを公開。</li><li>Huntressは12月9日に、500台を超えるIISサーバーで攻撃を観測したと報告。偵察コマンド、仮想通貨の採掘、権限昇格ツール、Webシェルが見つかっている。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "公表から悪用までの流れ",
+      "head": [
+       "日付",
+       "できごと"
+      ],
+      "rows": [
+       [
+        "12月2日",
+        "Searchlight CyberとOpenAIがMicrosoftに報告"
+       ],
+       [
+        "12月8日（米国）",
+        "月例更新で修正、CVE公開"
+       ],
+       [
+        "12月9日",
+        "watchTowr・GreyNoiseが悪用を観測、英NCSCが注意喚起"
+       ],
+       [
+        "12月9日",
+        "CISAがKEVに追加（連邦機関の期限は12月12日）"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "外部公開のIIS（.NET Framework 3.5／4.6.2〜4.8.1でASP.NETを使用）を最優先で更新・再起動し、侵害の痕跡も調べてください。",
+     "body": "<ul><li>英NCSCは、影響範囲を.NET Framework 3.5と4.6.2〜4.8.1、IIS上のASP.NET、ランタイムコンパイル機能を使うMicrosoft製品・他社製品としている（WindowsForum経由で確認、NCSC原文は未確認）。</li><li>Windows Server 2022向けの例：KB5137287（.NET 3.5/4.8）、KB5137284（.NET 3.5/4.8.1）。他の版はSecurity Update Guideで確認。</li><li>Huntressの調査の手がかり：w3wp.exe が vbc.exe を対で起動、または cmd.exe や偵察ツールを起動。IISログでは <code>o_[6文字].txt</code> の要求やWinSxSフォルダ名だけ変えた繰り返し要求。ステータスコードに頼らない。</li><li>侵害が疑われる場合は再起動前に隔離してログを保全し、アプリケーションプールやサービスアカウントの資格情報とASP.NETのmachine keyを再生成する。</li><li>Huntressは、machine keyが漏れうる別の脆弱性CVE-2026-145705（iis2bleed）もあわせて12月の累積更新で修正するよう勧めている。</li><li>発見はSearchlight CyberのAdam Kues氏で、OpenAIのモデル（Codex／Daybreak）を使ったレビューの過程。技術詳細の公開は控えられている。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：AIを使った脆弱性探しで見つかった欠陥が、修正から1日もたたず悪用されました。「月例更新は翌週まとめて」という運用では間に合わない例です。外部公開サーバーだけでも当日中に適用・再起動できる手順を用意しておく価値があります。",
+   "sources": [
+    {
+     "name": "Searchlight Cyber：NemesIIS（2026-12-08）",
+     "url": "https://www.slcyber.io/research/nemesiis"
+    },
+    {
+     "name": "Huntress：Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET（2026-12-09）",
+     "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+     "name": "SecurityWeek：Microsoft 'NemesIIS' Vulnerability Exploited in the Wild（2026-12-09）",
+     "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+    }
+   ]
+  },
+  {
+   "id": "cisco-esa-kev",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月9日（米国）",
+   "title": "Ciscoのメールゲートウェイに悪用中の脆弱性。細工したメール1通でroot権限を奪われるおそれ",
+   "levels": {
+    "hs": {
+     "lead": "会社に届くメールを検査する「門番」の機械そのものが、細工されたメールで乗っ取られる弱点が見つかりました。",
+     "body": "<p>多くの会社は、迷惑メールやウイルス付きメールを止めるための専用の機械を入口に置いています。今回はその門番が、特別な書き方をしたメールを読むと、攻撃者の命令をそのまま実行してしまう欠陥でした。</p><p>すでに攻撃に使われていて、メーカーは修正を配り始めています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "迷惑メール判定エンジンがメールのヘッダーを解析する処理に欠陥があり、認証なしでOSのroot権限でコマンドを実行されます。",
+     "body": "<ul><li>CVE-2026-131530。対象はCisco Secure Email Gateway（物理・仮想）で、Anti-Spamエンジンが3.13.3-118より前のもの。設定に関係なく影響。</li><li>修正はAnti-Spamエンジン3.13.3-118以降。エンジンの更新で配布され、AsyncOSの更新や再起動は不要。回避策は無い。</li><li>Secure Email and Web Manager、Secure Web Applianceは対象外。クラウド版（Secure Email Cloud Gateway）は利用者の作業不要。</li><li>Ciscoは「2026年12月に悪用を把握した」と説明。CISAは12月9日にKEVへ追加し、連邦機関の期限を12月12日とした。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "オンプレミスのESAはAnti-Spamエンジンの版数を確認し、3.13.3-118未満なら直ちに更新してください。",
+     "body": "<ul><li>Cisco Advisory cisco-sa-esa-code-inj-8zUTerfW（初版 2026-12-09、v1.0 Final）。社内のセキュリティ検査で発見。</li><li>CVSS 3.1は6.5だが、攻撃の連鎖でrootに至るためCiscoは深刻度を「Critical」と評価。</li><li>同日のKEV追加は、.NET FrameworkのCVE-2026-142748、F5 BIG-IP APM（VDIプロファイル）のCVE-2026-145717 などと報じられている（期限はいずれも12月12日）。CISAの一次ページはこの環境から確認できていない。</li><li>メールゲートウェイは受信メールをそのまま処理するため、外部に面した攻撃面になる。更新後も、機器からの不審な外向き通信やプロセスがないかを確認したい。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "Cisco Security Advisory：cisco-sa-esa-code-inj-8zUTerfW（2026-12-09）",
+     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    },
+    {
+     "name": "zerohour.day：CVE-2026-131530（KEV追加日・期限）",
+     "url": "https://zerohour.day/cves/CVE-2026-131530"
+    }
+   ]
+  },
+  {
+   "id": "steam-ml-kem",
+   "tag": "研究",
+   "hot": false,
+   "date": "2026年12月8日（米国）",
+   "title": "Steamのベータ版が耐量子の鍵交換「ML-KEM」に対応。ゲームの世界でも移行が始まる",
+   "levels": {
+    "hs": {
+     "lead": "ゲーム配信サービスSteamが、将来の量子コンピュータでも解きにくい新しい暗号を、試験版のアプリに入れました。",
+     "body": "<p>アプリとSteamのサーバーは、話を始める前に「合言葉（鍵）」をこっそり決めます。今の決め方は、将来の量子コンピュータで見破られるおそれがあるため、新しい決め方（ML-KEM）を使えるようにしました。</p><p>今の通信を録音しておいて、未来に解読する、という攻撃への備えです。まだ試験版で、正式版の時期は発表されていません。</p>",
+     "fig": [
+      "今盗んで、後で解読する",
+      "hndl"
+     ]
+    },
+    "it": {
+     "lead": "ValveはSteamクライアントの暗号処理を更新し、ML-KEMによる鍵交換に対応したと公式のリリースノートで説明しました。",
+     "body": "<ul><li>12月8日のSteam Client Betaのリリースノート：「Steamクライアントの暗号アルゴリズムを更新し、耐量子のML-KEM鍵交換に対応」「Steamを耐量子暗号へ移行する継続的な作業の一部」。</li><li>ML-KEMはNISTが2024年8月にFIPS 203として標準化した鍵カプセル化方式。</li><li>従来方式（X25519など）と組み合わせるハイブリッドかどうかは、Valveは明らかにしていない。</li><li>新しいクライアントを入れても、更新前から続いている接続は、再接続や再起動までは従来方式のまま、という指摘がある（The Cyber Security Guru）。</li></ul>",
+     "fig": [
+      "今盗んで、後で解読する",
+      "hndl"
+     ]
+    },
+    "pro": {
+     "lead": "対応したのはクライアントの常時接続部分で、音声やWeb APIなど他の経路が同じ保護になるかは公表されていません。",
+     "body": "<ul><li>公式に確認できるのはリリースノートの2行のみ。方式の組み合わせ（純ML-KEMかX25519MLKEM768のようなハイブリッドか）やパラメータは未公表。</li><li>API Trackerの定点観測では、api.steampowered.com が12月4日からTLSのハイブリッドグループX25519MLKEM768を受け付けている（The Cyber Security Guru経由。クライアント通信とは別経路）。</li><li>評価の指標は「新版の普及率」ではなく「実際にML-KEMで合意したセッションの割合」が妥当、という同記事の指摘は、社内の移行管理にも当てはまる。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：銀行や政府ではなく、ゲームのような一般向けサービスでも鍵交換の耐量子化が進み始めました。鍵交換は「今盗んで後で解読」への対策として最初に手を付けやすい部分です。自社でも、どの通信がもう耐量子の鍵交換になっているかを測れるようにしておくと移行の進み具合が見えます。",
+   "sources": [
+    {
+     "name": "Steam News：Steam Client Beta - December 8th（2026-12-08）",
+     "url": "https://store.steampowered.com/news/group/4397053/view/713419836693155109"
+    },
+    {
+     "name": "The Cyber Security Guru：Steam Quietly Adds Quantum-Safe Encryption (With a Catch)（2026-12-09）",
+     "url": "https://thecybersecguru.com/news/steam-post-quantum-encryption-ml-kem/"
+    }
+   ]
+  },
+  {
+   "id": "jp-leaks-palcloset-montbell",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月8日",
+   "title": "通販サイト「PAL CLOSET」で会員情報約960万件、モンベルで延べ約439万件の個人情報が流出・漏えいのおそれ",
+   "levels": {
+    "hs": {
+     "lead": "よく知られた服やアウトドア用品の通販サイトで、たくさんの会員情報が盗まれたおそれがあると発表されました。",
+     "body": "<p>「3COINS」などを運営するパルの通販サイトでは約960万件の会員情報が外に出たと判断されました。アウトドア用品のモンベルでも、延べ約439万件の個人情報が漏れたおそれがあります。</p><p>パスワードはそのままの形では保存されていませんでしたが、同じパスワードを他のサイトでも使っている人は、そちらも変えましょう。これを機に「お知らせ」を装った偽メールが届くことがあるので、メールのリンクは開かないのが安全です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "どちらもクレジットカード番号の全桁は含まれないとしていますが、パスワードの使い回しによる不正ログイン（リスト型攻撃）と偽メールに注意が必要です。",
+     "body": "<ul><li>PAL CLOSET（パル）：12月1日に不正アクセスを確認し、12月8日の第2報で会員情報約960万件（退会者を含む）、注文情報約408万件が流出したと判断。氏名、メールアドレス、ハッシュ化されたパスワード、生年月日、届け先住所・電話番号、注文データなど。カード情報は含まれない。侵入経路を遮断し12月2日にサイトを再開。</li><li>モンベル：「モンベル・ウェブサイト」への不正アクセスで、2015年10月以降の会員・手続き利用者（ふるさと納税の申込者を含む）の延べ約439万件が対象。氏名、住所、電話番号、生年月日、メールアドレス、暗号化されたパスワード、保有ポイント数など。カード登録者はカード番号の先頭2桁と末尾3〜4桁、有効期限。サイトは一時停止中で、侵入経路は調査中。</li><li>モンベルには「iCloudストレージの容量不足」を装う不審なメールが届いたという申告がある。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "2件の比較",
+      "head": [
+       "",
+       "PAL CLOSET",
+       "モンベル"
+      ],
+      "rows": [
+       [
+        "件数",
+        "会員約960万件（注文約408万件）",
+        "延べ約439万件（人数は調査中）"
+       ],
+       [
+        "パスワード",
+        "ハッシュ化",
+        "暗号化"
+       ],
+       [
+        "カード情報",
+        "含まれない",
+        "番号の一部と有効期限"
+       ],
+       [
+        "サイト",
+        "12月2日に再開",
+        "一時停止中"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "大規模な会員DBの流出が続いており、ハッシュ方式の強度に関係なく、同じ認証情報を使う他サービスへのリスト型攻撃を前提にした備えが要ります。",
+     "body": "<ul><li>PAL CLOSETの漏えい項目には、会員トークン、最終認証日時、外部サービスID、社員区分・社員番号も含まれる。トークンの失効・再発行が済んでいるかは公表文から読み取れない。</li><li>モンベルは個人情報保護委員会へ報告済み。対象者への通知はメールか書面で、本文にURLを記載しないとしている。偽メールとの見分けに使える運用。</li><li>自社サービスでは、漏えいが報じられたサービスと同じメールアドレスからのログイン試行の急増、パスワードリセット要求の急増を監視対象にしたい。</li><li>JPCERT/CCは10月の注意喚起（at260030）で、国内の情報漏えい被害に既知の脆弱性や管理用APIの悪用が多いとしている。今回の2件の原因はいずれも公表されていない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：カード番号の全桁が無くても、氏名・住所・電話番号・購入履歴がそろえば、本物らしい偽メールや偽SMSを作る材料になります。利用者側は「通知メールのリンクは使わず、公式サイトやアプリから確かめる」を習慣にするのが一番効きます。",
+   "sources": [
+    {
+     "name": "INTERNET Watch：「PAL CLOSET」に不正アクセス、会員情報約960万件が流出（2026-12-08）",
+     "url": "https://internet.watch.impress.co.jp/docs/news/2162830.html"
+    },
+    {
+     "name": "Impress Watch：モンベルに不正アクセス、個人情報が漏えい 対象は延べ約439万件",
+     "url": "https://www.watch.impress.co.jp/docs/news/2163319.html"
+    },
+    {
+     "name": "NHK：モンベル 個人情報のべ439万件漏えい クレカ番号の一部も（2026-12-08）",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261208de88677"
+    }
+   ]
+  }
+ ]
+}
