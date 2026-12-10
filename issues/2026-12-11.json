@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-11",
+ "title": "2026年12月11日号",
+ "summary": "FortinetとPalo Altoの境界機器で悪用中の欠陥がそろってCISAのKEVに入りました。米下院でのAI企業による耐量子暗号の非公開説明、シンガポール政府の移行勧告、全銀協と学研の情報漏えいも取り上げます。",
+ "articles": [
+  {
+   "id": "fortimanager-auth-bypass",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月9日（米国）",
+   "title": "FortinetのFortiManager／FortiAnalyzerに悪用中の認証回避。ログイン無しで命令を実行されるおそれ、CISAは12月13日までの対応を指示",
+   "levels": {
+    "hs": {
+     "lead": "会社のネットワーク機器をまとめて管理する「司令塔」のような製品に、合言葉なしで入り込める穴が見つかり、すでに攻撃に使われています。",
+     "body": "<p>FortiManagerは、たくさんのファイアウォール（会社の門番）の設定を一か所から変えるための道具です。ここを乗っ取られると、門番全体の設定をいじられるおそれがあります。</p><p>メーカーは直した版を出しました。使っている会社は、すぐに更新し、管理画面を誰でも開ける状態にしていないか確かめる必要があります。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "管理インターフェースの認証処理の不備（CWE-287）で、認証無しの攻撃者が細工したHTTP/HTTPS要求を送ると、任意のコードやコマンドを実行できます。",
+     "body": "<ul><li>脆弱性：CVE-2026-147577、CVSS 9.6（Fortinet FG-IR-26-290、12月9日公開）。</li><li>Fortinetは「FortiManagerで実際の悪用を確認」と明記。CISAは12月10日にKEVへ追加し、米連邦機関の対応期限は12月13日（The Hacker News）。</li><li>対象：FortiManager／FortiAnalyzer（Cloud版を含む）の8.0.1〜8.0.2と7.6.8。修正版は8.0.3以降と7.6.9以降。7.4と7.2は影響なし。</li><li>すぐ更新できない場合の回避策：管理者の接続元IPを許可リストで絞る（local-inポリシー、trusted hosts）、またはHTTP/HTTPSの管理インターフェースを無効化。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "侵害の痕跡として /tmp/a_auth_keys.bak の作成と攻撃元IP 4件が公表されています。更新前に痕跡確認を。",
+     "body": "<ul><li>IoC（FG-IR-26-290）：攻撃元 166.88.100.226、13.193.195.208、96.126.191.254、107.149.105.246。追加ファイル /tmp/a_auth_keys.bak（<code>diagnose system filesystem list tmp</code> で確認）。</li><li>ファイル名から、管理用の認証鍵を差し替えて居座る手口が疑われる。痕跡があれば、更新だけでなく管理者アカウント・鍵の再発行と、配下のFortiGateへ配布された設定の点検が必要。</li><li>同時期にFortiManager／FortiAnalyzerの別の欠陥CVE-2026-149137（CVSS 9.8、FG-IR-26-295）と、FortiWeb GUIのパストラバーサルCVE-2026-142383（CVSS 9.8、FG-IR-26-280）も公表（The Hacker News）。</li><li>同じ12月10日のKEV追加には、PAN-OSのCVE-2026-0342（別記事）も含まれる。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：管理サーバーは多数の機器へ設定を配る立場にあるため、1台の侵害が組織全体に広がりやすい部分です。管理画面をインターネットに出さないことは、更新とは別にいつでも効く対策です。",
+   "sources": [
+    {
+     "name": "Fortinet PSIRT：FG-IR-26-290 Authentication bypass in administrative interface（2026-12-09）",
+     "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+    },
+    {
+     "name": "The Hacker News：Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation（2026-12-10）",
+     "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+    }
+   ]
+  },
+  {
+   "id": "us-house-pqc-briefing",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月9日（米国）",
+   "title": "米下院の委員会がOpenAIとAnthropicから非公開説明。議員から「耐量子暗号への移行を急ぐべき」の声",
+   "levels": {
+    "hs": {
+     "lead": "AIが暗号の弱点を見つけた件について、アメリカの国会議員がAI企業から秘密の説明を受け、「新しい暗号への切り替えを急ぐべきだ」という意見が出ました。",
+     "body": "<p>家の鍵を、将来の「万能ピッキング道具（量子コンピュータ）」にも強い新しい鍵に替える計画は、すでにあります。今回、議員の中から「その交換を前倒しすべきだ」という声が出ました。</p><p>ただし、すぐに鍵が開けられる状態ではない、という説明は変わっていません。</p>",
+     "fig": [
+      "PQC移行の4段階",
+      "flow"
+     ]
+    },
+    "it": {
+     "lead": "12月9日、下院国土安全保障委員会の議員がOpenAIとAnthropicから機密扱いの説明を受けました。政府側の出席は無かったと報じられています。",
+     "body": "<ul><li>説明はWalkinshaw議員（民主）の要請。同議員は耐量子暗号（PQC）標準への移行を「おそらく加速する必要がある」と発言。Garbarino委員長（共和）は「NISTの標準が目指す先のようだ」と述べた。</li><li>両社は共同で「直ちに一般への脅威ではない」としたうえで、自社システムに2027年前半までに耐量子の標準を導入する方針（12月7日号で既報）。</li><li>議員はCISA、NIST、国家情報長官室（ODNI）、国家サイバー長官室（ONCD）にも説明を求め、委員長はNSAからの説明も希望。</li><li>民主党の議員3人は共同声明で「答えより疑問の方が多い」とした。</li></ul>",
+     "fig": [
+      "PQC移行の4段階",
+      "flow"
+     ]
+    },
+    "pro": {
+     "lead": "議会が動いても、米国の期限そのもの（文民機関は2030年末まで）は今のところ変わっていません。",
+     "body": "<ul><li>Defense Oneによれば、6月の大統領令は文民機関のPQC採用期限を段階的に定め、最終期限は2030年末。</li><li>行政府側の発信（12月2日のNSA・ホワイトハウス・CISAの「差し迫った広範な脅威ではない」、NSAによるAI暗号研究の規制検討というロイター報道）について、議員は整合しないと指摘。NSAは規制検討を認めていない。</li><li>上院側（Warner次期情報委員長など）はまだ説明を受けていない。次期国家サイバー長官候補Kirsten Davies氏の上院公聴会も予定されている。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：議会の関心が「研究の真偽」から「期限を早めるか」に移り始めた点が新しい動きです。米国の期限が前倒しされれば、取引先や製品の要件を通じて日本企業にも波及しやすいため、続報に注目です。",
+   "sources": [
+    {
+     "name": "Defense One：Classified briefing prompts lawmakers to back faster shift to quantum-resistant encryption（2026-12-10）",
+     "url": "https://www.defenseone.com/threats/2026/12/classified-briefing-prompts-lawmakers-back-faster-shift-quantum-resistant-encryption/417710/"
+    },
+    {
+     "name": "Nextgov/FCW：同記事（2026-12-10）",
+     "url": "https://www.nextgov.com/cybersecurity/2026/12/classified-briefing-prompts-lawmakers-back-faster-shift-quantum-resistant-encryption/417702/"
+    }
+   ]
+  },
+  {
+   "id": "singapore-csa-pqc",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月4日（シンガポール）",
+   "title": "シンガポール政府、AIによる格子暗号研究を受けて注意喚起。「期限は変えずに、ML-KEM／ML-DSAへの移行を続けよ」",
+   "levels": {
+    "hs": {
+     "lead": "シンガポールのサイバー当局が、「新しい暗号への切り替えはこれまでの予定どおり続けて、できれば早めに」と呼びかけました。",
+     "body": "<p>新しい鍵に少し気になる研究が出ても、「古い鍵のままでいる」のが一番危ない、という考え方です。</p><p>まず大事な施設、長く秘密にしたい情報、インターネットにつながる機械から順番に替えるよう勧めています。</p>",
+     "fig": [
+      "芯だけ交換できる鍵",
+      "lock"
+     ]
+    },
+    "it": {
+     "lead": "シンガポール・サイバーセキュリティ庁（CSA）は12月4日、勧告AD-2026-020で、移行期限は据え置いたうえで前倒しを推奨しました。",
+     "body": "<ul><li>期限：重要情報インフラ（CII）事業者は2031年末までにCIIシステムの移行を完了。その他の組織は2035年までの完了を推奨。可能なら前倒し。</li><li>優先順位：CII、長期間の秘匿が必要なデータを持つシステム、Webやメールサーバー・VPNなどインターネットに面したシステム、更新しにくい長寿命の機器。</li><li>移行先はNIST標準のML-KEM（鍵の確立）とML-DSA（署名）。</li><li>Anthropicの11月の格子暗号研究は「理論的」で、現行のPQC標準を今脅かすものではないと評価。</li></ul>",
+     "fig": [
+      "芯だけ交換できる鍵",
+      "lock"
+     ]
+    },
+    "pro": {
+     "lead": "勧告はクリプトアジリティ（暗号を差し替えられる設計）を、一度きりの事業ではなく継続的な取り組みとして求めています。",
+     "body": "<ul><li>「移行期限は以前の助言から変わらない」と明記し、CSAのQuantum-Safe Handbookを実務の手引きとして案内。</li><li>リスクベースで優先順位を付け、暗号を適時に変更できる設計を組み込むよう求める。</li><li>米国の12月2日の声明（AI企業の発見は直ちに広範な脅威ではない）にも触れ、動向を監視して必要なら推奨を更新するとしている。</li></ul>",
+     "fig": [
+      "暗号を差し替える層",
+      "layer"
+     ]
+    }
+   },
+   "opinion": "見方（編集部）：米国・英国に続き、アジアの政府も「研究が出ても移行の方針は変えない」と明言しました。日本の2035年目標と同じ年をその他組織の目安にしている点も、国内の計画づくりの参考になります。",
+   "sources": [
+    {
+     "name": "CSA Singapore：AD-2026-020 Recent Post-Quantum Cryptography Research Findings Emphasise Need to Accelerate Quantum-Safe Migration（2026-12-04）",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/"
+    }
+   ]
+  },
+  {
+   "id": "panos-saml-exploited",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月10日（米国）",
+   "title": "Palo AltoのファイアウォールOS「PAN-OS」のSAML認証に悪用中の欠陥。繰り返し攻撃で再起動・保守モードに",
+   "levels": {
+    "hs": {
+     "lead": "会社の門番役のファイアウォールに、細工した「通行証」を何度も見せると、門番が倒れて止まってしまう欠陥が見つかり、攻撃に使われています。",
+     "body": "<p>門番が止まると、社員がVPNなどで会社につながれなくなるおそれがあります。メーカーは直した版を出しています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "SAML認証の署名検証が不十分な欠陥（CVE-2026-0342、CVSS 8.3）で、SAML認証プロファイルを設定している機器が対象です。",
+     "body": "<ul><li>認証無しの攻撃者が細工したSAML応答を送ると、サービス停止（DoS）や、ファイアウォールから内部サービスへの不正な要求が起こり得る。</li><li>Palo Altoは「繰り返し試行されると、ファイアウォールが再起動して保守モードに入る」と説明。</li><li>対象：SAML認証プロファイルが有効なPA-Series、VM-Series、Panorama。Cloud NGFWは対象外。Prisma Accessも一部版が対象。</li><li>CISAは12月10日にKEVへ追加。米連邦機関の期限は12月24日（The Hacker News）。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "修正版はブランチごとに細かく分かれているので、自分の版を公式アドバイザリで照合してください。",
+     "body": "<ul><li>修正版の例：12.2.4-h5、12.1.11-h1、11.2.16-h4、11.1.16-h8、10.2.18-h16（各系列に複数のホットフィックス版あり）。</li><li>暫定策：管理インターフェースへのアクセス制限と、User-ID認証ポータル（Captive Portal）を信頼できる内部IPに限定すると、リスクを一部下げられる。</li><li>発見者としてHadrianのRotem Bar氏とOpenAIがクレジットされている。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：12月10日のKEV追加はFortinetとPalo Altoという境界機器の2大メーカーがそろいました。発見者にAI企業の名前があることも、AIによる脆弱性発見が実用段階にあることを示しています。",
+   "sources": [
+    {
+     "name": "Palo Alto Networks Security Advisory：CVE-2026-0342",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+    },
+    {
+     "name": "The Hacker News：Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls（2026-12-10）",
+     "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+    }
+   ]
+  },
+  {
+   "id": "jp-zenginkyo-gakken",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月10日",
+   "title": "全銀協の信用情報センターのネット申込システムに不正アクセス、約12.4万人分。学研のGakken IDでも最大約262万件",
+   "levels": {
+    "hs": {
+     "lead": "銀行のローンの記録を本人が確かめるためのネット窓口と、学研の会員IDのしくみに不正アクセスがあり、個人情報が漏れたおそれがあります。",
+     "body": "<p>全国銀行協会の窓口では、約8,000人分は「借り入れの状況」が書かれた報告書まで漏れたおそれがあります。学研では、子どもを含む会員の名前や住所などが対象です。</p><p>どちらも、関係者を名乗るあやしいメールやSMSに注意するよう呼びかけています。届いたリンクは開かないのが安全です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "どちらも12月9日に検知し、同日中にサービスを止めています。原因の詳細はまだ公表されていません。",
+     "body": "<ul><li><b>全銀協（全国銀行個人信用情報センター）</b>：ネットでの本人申告・本人開示の申込システム（センター本体とは別）が対象。2026年9月14日以降の申込者 延べ約12万4千人（本人申告 約11万2千人、本人開示 約1万2千人）。項目は氏名、住所、生年月日、電話番号、メールアドレス、勤務先など。本人開示では本人確認書類の画像と、約8千人分の登録情報開示報告書（借り入れ情報）も含む。ネット受付は休止中。</li><li><b>学研HD（Gakken ID）</b>：ポータルサイトの脆弱性を突かれ、最大2,625,279件。項目はGakken ID、氏名、生年月日、性別、住所、電話番号、メールアドレス（サービスにより異なる）。パスワード、クレジットカード情報は漏えいしていないとし、再開後のパスワード変更を推奨。グループ9社のサービスに影響。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "全銀協の件は本人確認書類画像と借り入れ情報を含むため、なりすましや詐欺への悪用リスクが通常の会員情報より高い事案です。",
+     "body": "<ul><li>全銀協は「本人申告」を急ぐ人に郵送申込みを案内。郵送での本人開示は当面、相続に伴うものに限定。</li><li>学研は外部専門家と調査中で、サービス再開日は未定。12月10日正午時点で二次被害は確認されていないとしている。</li><li>どちらも攻撃手法（どの脆弱性か）は未公表。続報で手口が判明すれば、同種の申込・会員システムを持つ組織の点検材料になる。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：信用情報の本人開示は、本人確認書類を送る手続きのため、申込システムそのものが機微情報の集まる場所になります。中核システムと切り離していても、窓口側の守りが同じ水準でなければ被害は防げないことを示しています。",
+   "sources": [
+    {
+     "name": "全国銀行協会：全国銀行個人信用情報センターのインターネット本人申告・本人開示システムに対する不正アクセス発生による個人情報流出の可能性について（2026-12-10）",
+     "url": "https://www.zenginkyo.or.jp/news/2026/n121001/"
+    },
+    {
+     "name": "学研ホールディングス：Gakken IDへの不正アクセスに関するお知らせ（第1報、2026-12-10）",
+     "url": "https://www.gakken.co.jp/ja/news/20269370289940480.html"
+    },
+    {
+     "name": "ITmedia NEWS：学研の共通IDに不正アクセス 未成年含む最大262万件の個人情報漏えい（2026-12-10）",
+     "url": "https://www.itmedia.co.jp/news/article/2612/10/2000003926/"
+    }
+   ]
+  }
+ ]
+}
