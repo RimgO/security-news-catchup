@@ -1,0 +1,263 @@
+{
+ "date": "2026-12-12",
+ "title": "2026年12月12日号",
+ "summary": "WindowsのIISに悪用中の新たな欠陥が見つかり、Microsoftが臨時の更新を出しました。Cloudflareの証明書切り替えと耐量子化の現状、オーストラリアで続くサイバー攻撃、Ryanairと西武の会員情報流出も取り上げます。",
+ "articles": [
+  {
+   "id": "iis-cve-2026-105519-oob",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月10日（米国）",
+   "title": "WindowsのウェブサーバーIISに悪用中の新たな欠陥。Microsoftが臨時の更新を配布、CISAは12月13日までの対応を指示",
+   "levels": {
+    "hs": {
+     "lead": "Windowsのウェブサーバー機能「IIS」に、すでに攻撃に使われている弱点が見つかり、Microsoftが毎月の定例日を待たずに修正を出しました。",
+     "body": "<p>会社のビルで「関係者以外立入禁止」の部屋があるのに、部屋の名前を少し違う書き方で言うと、受付が通してしまう――そんなすき間に近い問題です（細かい仕組みはまだ公表されていません）。</p><p>大事なのは、修正を入れたあと<strong>再起動するまで守られない</strong>という点です。今週は別のIISの弱点（NemesIIS）の話もありましたが、今回はそれとは別の問題です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CVE-2026-105519はIISの「パスの同一性の判定の誤り」とされ、認証なしの細工したリクエストで、アプリが設定しているアクセス制限をすり抜けられます。",
+     "body": "<ul><li>影響が大きいのは、ASP.NETのフォーム認証と、設定ファイルによるアクセス制限で保護したページを持つIISアプリ（Tenable）。</li><li>結果はアプリの作り次第で、情報の露出、保護された機能への到達、サービス停止、遠隔からのコード実行まであり得る（watchTowr）。</li><li>Microsoftは12月10日に定例外（帯域外）の更新を配布。CISAは同日KEVに追加し、連邦機関の期限は12月13日。</li><li>12月8日の.NET Framework更新（NemesIIS、CVE-2026-142748）とは別物で、Microsoftはそちらの適用もあわせて求めている。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CVSS 8.1。Microsoftは「再起動するまで保護されない」としています。一部のホットパッチ版は再起動不要と案内されています（Tenable）。",
+     "body": "<ul><li>攻撃者や手口の詳細は非公表。GitHubにPoCをうたうリポジトリがあるが、Tenableは未検証としている。</li><li>Azure Front Door配下のアプリには、MicrosoftがカスタムWAFルールを一時しのぎとして示しているが、更新の代わりにはならない。</li><li>侵害が疑われる.NET FrameworkのクラシックASP.NETサーバーでは、machine keyの露出を確認し、漏れた鍵は再生成する。鍵の再生成だけでは攻撃者の足場は消えない。</li><li>同じ12月10日のKEV追加分には、12月7日号で扱ったJetBrains TeamCityの認証回避（CVE-2026-136858）も含まれると報じられている（Wisevoter。CISAの原文はこちらから開けず未確認）。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "主な修正パッケージ（watchTowr）",
+      "head": [
+       "対象",
+       "KB"
+      ],
+      "rows": [
+       [
+        "Windows Server 2016 / Windows 10 1607",
+        "KB5143581"
+       ],
+       [
+        "Windows Server 2019 / Windows 10 1809",
+        "KB5143582"
+       ],
+       [
+        "Windows 10 21H2・22H2",
+        "KB5143583"
+       ],
+       [
+        "Windows Server 2022",
+        "KB5143584"
+       ],
+       [
+        "Windows Server 2025",
+        "KB5143580"
+       ],
+       [
+        "Windows 11 24H2・25H2・26H2",
+        "KB5143579"
+       ],
+       [
+        "Windows 11 26H1",
+        "KB5143578"
+       ]
+      ]
+     }
+    }
+   },
+   "opinion": "見方（編集部）：IISでは今週、NemesIIS、iis2bleed、今回と、悪用や情報漏えいにつながる欠陥が続いています。ASP.NETを外部に公開している組織は、更新を入れたかだけでなく「再起動まで済んだか」と「machine keyを替えたか」まで確認しておくのが安全です。",
+   "sources": [
+    {
+     "name": "Tenable：CVE-2026-105519 FAQ（2026-12-10）",
+     "url": "https://tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched"
+    },
+    {
+     "name": "watchTowr：Microsoft IIS CVE-2026-105519 FAQ（2026-12-10、12-11更新）",
+     "url": "https://watchtowr.com/intelligence/microsoft-iis-cve-2026-105519-faq"
+    },
+    {
+     "name": "Wisevoter：CISA Adds Four Exploited Vulnerabilities（2026-12-11）",
+     "url": "https://wisevoter.com/world/us/2026/12/11/cisa-adds-four-exploited-vulnerabilities"
+    }
+   ]
+  },
+  {
+   "id": "cloudflare-p384-pq-path",
+   "tag": "研究",
+   "hot": false,
+   "date": "2026年12月11日（米国）",
+   "title": "Cloudflare、1億枚超の証明書をP-384に切り替えへ。ブラウザ通信の7割超はすでに耐量子の暗号化",
+   "levels": {
+    "hs": {
+     "lead": "ネットの大手インフラ会社Cloudflareが、預かっているサイトの“身分証明書”を、より強い種類の鍵で作り直すと発表しました。",
+     "body": "<p>12月6日号と8日号で紹介したとおり、ChromeやEdgeは来年3月から「P-256」という種類の印鑑を押した証明書を信用しなくなります。Cloudflareは、自分が管理する1億枚以上の証明書を、来年1月15日までに「P-384」という一回り大きい印鑑で作り直します。サイトの持ち主は、Cloudflareに任せていれば何もしなくて大丈夫です。</p><p>ただしP-384も量子コンピュータには弱いので、これは<strong>つなぎ</strong>です。本命の耐量子の証明書は、ブラウザ側の準備ができる2027年前半以降になる見込みです。</p>",
+     "fig": [
+      "芯だけ交換：P-256 → P-384（つなぎ）→ 耐量子の署名",
+      "lock"
+     ]
+    },
+    "it": {
+     "lead": "通信の「暗号化」はすでに耐量子化が進み、残る課題は「本人確認（証明書・署名）」です。Cloudflareは両方の現状と予定を示しました。",
+     "body": "<ul><li>暗号化：Cloudflareに届くブラウザの通信の70%超が耐量子の鍵交換を使用。Cloudflareからオリジン（顧客のサーバー）への通信は30%超。</li><li>推奨の鍵交換はX25519MLKEM768（従来のX25519と標準化済みのML-KEMを組み合わせたハイブリッド方式）。</li><li>本人確認：公開の耐量子証明書に対応したOSやブラウザはまだ無い。Cloudflareは当面、Tunnelやオリジン認証で私的なML-DSA証明書を使う。</li><li>自分で証明書をアップロードしている利用者は、チェーンにP-256のCAがあれば2027年2月23日までに取り直す必要がある。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "Cloudflareが示した主な日付",
+      "head": [
+       "時期",
+       "できごと"
+      ],
+      "rows": [
+       [
+        "12月13日の週",
+        "交渉された鍵交換方式をRulesets／Workersで参照可能に"
+       ],
+       [
+        "12月中",
+        "耐量子でないTLS 1.3接続を拒否する設定"
+       ],
+       [
+        "2027年1月15日",
+        "Cloudflare管理の証明書をP-384で再発行完了"
+       ],
+       [
+        "2027年1月",
+        "Tunnelの耐量子証明書、Origin CAのML-DSA証明書"
+       ],
+       [
+        "2027年2月23日",
+        "WindowsがP-256ルートを不信任（自前証明書の交換期限）"
+       ],
+       [
+        "2027年3月15日",
+        "Chrome・Edge・AppleがP-256 CAのチェーンを拒否（Cloudflareの説明）"
+       ]
+      ]
+     }
+    },
+    "pro": {
+     "lead": "P-384は耐量子ではなく、ブラウザがPQのCAを信頼するまでの安全余裕の上乗せという位置づけです。12月3日発表の「Project Quantum Leap」で、全面移行の目標は2029年から2027年に前倒しされています。",
+     "body": "<ul><li>オリジン側の確認例：<code>openssl s_client ... -groups X25519MLKEM768 -brief</code>。ロードバランサーや中継装置も対象。PQ非対応のオリジンはCloudflare Tunnelの背後に置く案。</li><li>最小TLS 1.3を強制するとTLS 1.2以前のクライアントを拒否するため、事前にトラフィックを確認するよう注意。</li><li>Custom Origin Trust StoreとAuthenticated Origin Pullsは、顧客管理のML-DSA証明書にすでに対応。</li><li>BoringSSLのアセンブリ最適化で、P-384署名は汎用実装の14倍速くなったと説明（同社の計測条件での値）。</li><li>ブラウザ各社による公開の耐量子証明書の仕組み（Merkle Tree Certificatesなど）は2027年前半の開始見込み。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：「暗号化は7割超済み、証明書はまだゼロ」という数字は、移行の難所が本人確認側にあることをよく示しています。自前で証明書を持ち込んでいる場合、2月23日（Windows）が3月15日より先に来る点に注意が必要です。",
+   "sources": [
+    {
+     "name": "Cloudflare Blog：PQ your domain（2026-12-11）",
+     "url": "https://blog.cloudflare.com/pq-your-domain/"
+    },
+    {
+     "name": "Cloudflare Blog：Project Quantum Leap（2026-12-03）",
+     "url": "https://blog.cloudflare.com/project-quantum-leap/"
+    },
+    {
+     "name": "The Crypto Times：Cloudflare's Cryptography Overhaul Sets a Post-Quantum Path for 2027（2026-12-12）",
+     "url": "https://www.cryptotimes.io/2026/12/12/cloudflares-cryptography-overhaul-sets-a-post-quantum-path-for-2027/"
+    }
+   ]
+  },
+  {
+   "id": "australia-cyber-wave",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月9〜11日（豪州）",
+   "title": "オーストラリアでサイバー攻撃が連鎖。最大手スーパーWoolworthsはネット販売を停止、豪州郵便は約500万人分",
+   "levels": {
+    "hs": {
+     "lead": "オーストラリアで、スーパー、郵便、デパート、ホームセンター、政府機関などが立て続けにサイバー攻撃を受けています。",
+     "body": "<p>国内の食料品販売の4割近くを占めるスーパー「Woolworths」は、1週間足らずで2回攻撃を受け、ネットでの買い物を止めました。お店は開いていますが、一部の地域では棚に品切れが出ています。</p><p>政府のサイバー機関のトップは「AIで攻撃が速くなっている」と話しています。ただし、今回の一つ一つの攻撃でAIが使われたと確かめられたわけではありません。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "同じ週に多数の組織が被害を公表しました。政府は「国家による攻撃の兆候はない」とし、多数の犯罪者グループが関わっているとみています。",
+     "body": "<ul><li>Woolworths：1回目の攻撃で約1,400万人分の記録を持つ顧客データベースに侵入され、オンライン販売を停止（Al Jazeera）。</li><li>Australia Post：顧客約500万人と、元・現従業員30万人超のデータが露出したと公表（同）。</li><li>David Jones（百貨店）：会員プログラムの氏名・メール等。決済情報は含まないと説明（ABC）。</li><li>Bunnings：顧客・取引先の記録約7万件（初期調査、ABC）。</li><li>司法長官府：家事紛争解決の登録簿（約2,500人の実務家）に不正アクセス（ABC）。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "ASD（豪州通信電子局）のBradshaw長官は、攻撃がAIで加速しており「数百の犯罪的サイバー主体」が関与しているため、帰属の特定は続いているとしています。",
+     "body": "<ul><li>Albanese首相は12月10日に国家主体の兆候はないと述べ、11日には「6分に1件」のペースで攻撃が起きているとした（ASD長官の数字として）。データ収集の削減と削除を促す新しいプライバシー法を来年初めに出すと表明。</li><li>Burke内務相は、パスフレーズの利用、更新の迅速な適用、多要素認証を呼びかけ。</li><li>ABCのライブブログ時点で、豪州の一連の事案に犯行声明を出したグループは確認されていない。</li><li>このほかRegional Australia Bank、Adina Hotels、シドニー大学（サーバー2台を停止、データアクセスの証拠なし）なども被害や対応を公表。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：個々の侵入手口はまだ明らかではありません。ただ、短期間に業種をまたいで被害が集中しており、「保有データを減らす」法整備に政府が踏み込んだ点は、日本の事業者にとっても参考になります。",
+   "sources": [
+    {
+     "name": "ABC News：Cyber attacks live（2026-12-11）",
+     "url": "https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"
+    },
+    {
+     "name": "Al Jazeera：Cyberattacks hit Australia's top grocer as AI-enabled hacks mount（2026-12-09）",
+     "url": "https://www.aljazeera.com/news/2026/12/9/cyberattacks-hit-australias-top-grocer-as-ai-enabled-hacks-mount"
+    }
+   ]
+  },
+  {
+   "id": "ryanair-apexx-breach",
+   "tag": "速報",
+   "hot": false,
+   "date": "2026年12月11日（欧州）",
+   "title": "Ryanairの乗客約50万人分の情報が流出。自社ではなく決済代行会社への攻撃が原因",
+   "levels": {
+    "hs": {
+     "lead": "格安航空会社Ryanairのお客さん約50万人の名前や連絡先が、外部に流れ出ました。",
+     "body": "<p>攻撃されたのはRyanair自身ではなく、支払いの手続きを代わりに行う会社でした。お店が安全でも、お店が仕事を頼んでいる別の会社から情報が漏れることがあります。</p><p>カードの番号などのお金に関する情報は含まれていないと説明されています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "漏えいしたのは氏名、連絡先、予約番号。決済情報は含まないとRyanairは説明しています。",
+     "body": "<ul><li>原因は決済代行会社APEXXへのサイバー攻撃。Ryanair自身のITシステムは影響を受けていないとしている。</li><li>APEXXは問題が解決するまでRyanairの決済処理を停止。</li><li>Ryanairは対象者全員に通知し、データ保護当局に報告済み。対象の予約を監視している。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "委託先（サードパーティ）経由の漏えいで、予約番号と連絡先がそろって流出した点が実害につながりやすいところです。",
+     "body": "<ul><li>予約番号＋氏名＋連絡先は、航空会社を装うフィッシング（「予約変更」「返金手続き」など）に使われやすい組み合わせ。</li><li>委託先管理：決済代行のような委託先が保持するデータの範囲と、侵害時の通知・停止の手順を契約で確認しておく。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：豪州の一連の事案や国内のSaaS管理サービスの件（12月9日号）と同じく、「自社は無事でも委託先から漏れる」型が続いています。予約番号を含む連絡には、利用者側も公式アプリやサイトで確かめる習慣が有効です。",
+   "sources": [
+    {
+     "name": "The Irish Times：Personal details of half a million Ryanair passengers compromised in data breach（2026-12-11）",
+     "url": "https://www.irishtimes.com/business/2026/12/11/personal-details-of-half-a-million-ryanair-passengers-compromised-in-data-breach/"
+    }
+   ]
+  },
+  {
+   "id": "seibu-prince-club-leak",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月7日発表",
+   "title": "西武「SEIBU PRINCE CLUB」会員約286万人の情報が漏えい。アプリ向けの照会の仕組みに外部から直接アクセス",
+   "levels": {
+    "hs": {
+     "lead": "西武グループのホテルやレジャーの会員サービスで、約286万人分の個人情報が外に漏れました。",
+     "body": "<p>スマホアプリは、裏側で会社のサーバーに「この会員の情報を見せて」と問い合わせています。今回は、その問い合わせ口に、アプリを通さず外から直接アクセスされました。<strong>お店の裏口の受付が、本物の店員かどうかを確かめずに書類を渡してしまった</strong>ような状態です。</p><p>パスワードやクレジットカード番号は含まれていません。西武を名乗るメールやSMSが来ても、リンクを開かないよう呼びかけています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "ポイント・クーポンアプリ「Seibu Prince Global Rewards」が会員情報を表示するための照会の仕組みに、第三者が11月19日〜12月1日に繰り返しアクセスしました。",
+     "body": "<ul><li>12月4日、マイページの「興味・関心事」への不審なアクセスを把握して機能を停止。その後、照会の仕組みへの不正アクセスも検知して停止した。</li><li>漏えい項目（登録していた場合のみ）：お客さま番号（家族分を含む）、氏名、生年月日、性別、配偶者の有無、住所、電話番号、メールアドレス、ポイント数。日本居住者はPASMO番号、菊華会情報、アプリ決済に紐づけたカードの枚数も。</li><li>ログインパスワードとクレジットカード番号は含まれない。</li><li>個人情報保護委員会などへ報告中。対象者には個別に通知する。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "JPCERT/CCは10月の注意喚起（JPCERT-AT-2026-0030）で、公開アプリを解析してAPIの接続先やキーを特定し、内部APIに不正リクエストを送る手口を挙げています。",
+     "body": "<ul><li>西武側は、アクセス経路の停止と不審な接続元の遮断を実施。「興味・関心事」の登録・変更・削除の有無は調査中で、確定後に再公表する予定。</li><li>JPCERT/CCの推奨：APIごとの単位時間あたりのリクエスト制限、ログイン・パスワードリセット・SMS送信・検索などへの個別の制限、非公開APIを含むアクセス制御、トークンの最小権限と有効期限、漏えいが疑われるトークンの即時無効化。</li><li>今回の手口がJPCERT/CCの事例と同じかどうかは、公表資料からは分からない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：「アプリからしか呼ばれないはず」のAPIが、実際には誰からでも呼べた、という型の漏えいは国内で続いています。件数の上限や呼び出し元の確認が、アプリの裏側の窓口にも必要です。",
+   "sources": [
+    {
+     "name": "西武ホールディングス：お詫びとお知らせ（2026-12-07、PDF）",
+     "url": "https://www.seibuholdings.co.jp//file/20261207_spcweb_jp.pdf"
+    },
+    {
+     "name": "テクノエッジ：西武「SEIBU PRINCE CLUB」会員約286万人の個人情報が漏えい（2026-12-08）",
+     "url": "https://www.techno-edge.net/article/2026/12/08/5930.html"
+    },
+    {
+     "name": "JPCERT/CC：直近で相次いでいる国内組織における不正アクセスに関する注意喚起（JPCERT-AT-2026-0030）",
+     "url": "https://www.jpcert.or.jp/at/2026/at260030.html"
+    }
+   ]
+  }
+ ]
+}
