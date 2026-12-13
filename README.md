@@ -5,6 +5,6 @@
 - 公開URL: https://rimgo.github.io/security-news-catchup/
 - 各号: `issues/YYYY-MM-DD.json`（一覧は `issues/index.json`）
 - 用語集: `data/glossary.json`、移行期限タイムライン: `data/timeline.json`
-- 更新手順: `CLAUDE.md`
+- 更新手順: `CLAUDE.md`（毎朝 6:43 JST に GitHub Actions の `Daily issue` ワークフローが実行）
 
 各号はAI（Claude）が公開情報を調べて作成しています。数字や期限は必ず一次資料で確かめてください。

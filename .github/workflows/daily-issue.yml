@@ -1,0 +1,87 @@
+name: Daily issue
+
+# 毎朝 6:43 JST（= 21:43 UTC）に新しい号を作って main にプッシュする。
+# 手動実行: Actions タブ → Daily issue → Run workflow
+on:
+  schedule:
+    - cron: "43 21 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-issue
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Decide today's date (Asia/Tokyo)
+        id: today
+        run: |
+          d=$(TZ=Asia/Tokyo date +%F)
+          echo "date=$d" >> "$GITHUB_OUTPUT"
+          if [ -f "issues/$d.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "issues/$d.json は既にあるので終了します。"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write the issue with Claude Code
+        if: steps.today.outputs.exists == 'false'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            今日（Asia/Tokyo）は ${{ steps.today.outputs.date }} です。
+            リポジトリ直下の CLAUDE.md の「手順」1〜7 に従って、issues/${{ steps.today.outputs.date }}.json を作り、
+            issues/index.json（必要なら data/glossary.json・data/timeline.json）を更新してください。
+            手順8（コミットとプッシュ）は後続のステップが行うので、git commit や git push はしないでください。
+            index.html は変更しないでください。
+          claude_args: |
+            --max-turns 120
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(date:*),Bash(cat:*),Bash(head:*)"
+
+      - name: Validate JSON
+        if: steps.today.outputs.exists == 'false'
+        env:
+          D: ${{ steps.today.outputs.date }}
+        run: |
+          test -f "issues/$D.json" || { echo "号のファイルが作られていません"; exit 1; }
+          python3 -c "import json,glob;[json.load(open(f)) for f in glob.glob('**/*.json',recursive=True)]"
+          python3 - <<'PY'
+          import json, os
+          d = os.environ["D"]
+          idx = json.load(open("issues/index.json"))
+          assert idx and idx[0]["date"] == d, "issues/index.json の先頭が今日の号になっていません"
+          issue = json.load(open(f"issues/{d}.json"))
+          for k in ("date", "title", "summary", "articles"):
+              assert k in issue, f"{k} がありません"
+          assert 1 <= len(issue["articles"]) <= 8, "記事数がおかしい"
+          for a in issue["articles"]:
+              for lv in ("hs", "it", "pro"):
+                  assert lv in a["levels"], f"{a.get('id')} に {lv} がありません"
+              assert a.get("sources"), f"{a.get('id')} に出典がありません"
+          print("OK:", issue["title"], len(issue["articles"]), "本")
+          PY
+
+      - name: Commit and push
+        if: steps.today.outputs.exists == 'false'
+        env:
+          D: ${{ steps.today.outputs.date }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add issues data
+          git diff --cached --quiet && { echo "変更なし"; exit 0; }
+          git commit -m "Add issue $D"
+          git push origin HEAD:main

@@ -19,7 +19,7 @@
 5. `issues/index.json` の先頭に `{ "date": ..., "title": ... }` を追加する。
 6. 新しい期限や用語が出たら `data/timeline.json`（year, label, row: 0=米国・国際,1=米国・NIST,2=英国）や `data/glossary.json`（level: hs|it）を更新する。行ラベルを増やす場合は index.html も直す。
 7. JSON が壊れていないか `python3 -c "import json,glob;[json.load(open(f)) for f in glob.glob('**/*.json',recursive=True)]"` で確認する。
-8. main に直接コミットしてプッシュする（メッセージ例: `Add issue 2026-12-06`）。
+8. main に直接コミットしてプッシュする（メッセージ例: `Add issue 2026-12-06`）。GitHub Actions（`.github/workflows/daily-issue.yml`）で動いているときは、ワークフローが検証とコミットをするので、ここは行わない。
 
 ## してはいけないこと
 - 出典の無い数字や、確かめていない主張を載せない。
