@@ -76,9 +76,13 @@ svg text{font-family:"Noto Sans JP",sans-serif}
 @media(max-width:900px){.fig{min-height:440px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);flex:none}}
 @media(prefers-reduced-motion:no-preference){.now{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+.notice{background:#fff3cd;color:#3d2c00;border-bottom:3px solid #e0a800;padding:12px max(5vw,16px);font-size:15px;line-height:1.6}
+.notice[hidden]{display:none}
+.notice b{margin-right:.4em}
 </style>
 </head>
 <body>
+<div class="notice" id="status" role="status" hidden></div>
 <header class="top band">
  <div class="wrap hd">
   <div>
@@ -219,6 +223,8 @@ Promise.all([j("issues/index.json"),j("data/glossary.json"),j("data/timeline.jso
  const h=location.hash.match(/^#d(\d{4}-\d{2}-\d{2})$/);const d=h&&LIST.some(i=>i.date===h[1])?h[1]:LIST[0].date;
  return loadIssue(d);
 }).catch(e=>{arts.innerHTML=`<p>記事を読み込めませんでした（${esc(e.message)}）。少し待って再読み込みしてください。</p>`});
+j("data/status.json").then(st=>{if(!st||st.state==="ok")return;const el=document.getElementById("status");
+ el.innerHTML=`<div class="wrap"><b>お知らせ</b>${esc(st.message||"自動更新を止めています。")}${st.latest?` 最新号は ${esc(st.latest)} 号です（${esc(st.checked||"")} 時点）。`:""}</div>`;el.hidden=false}).catch(()=>{});
 render();
 }
 </script>

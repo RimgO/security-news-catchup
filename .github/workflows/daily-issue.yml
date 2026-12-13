@@ -36,8 +36,18 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Write the issue with Claude Code
+      - name: Check token
+        id: token
         if: steps.today.outputs.exists == 'false'
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "::warning::CLAUDE_CODE_OAUTH_TOKEN が未設定です"; fi
+
+      - name: Write the issue with Claude Code
+        id: claude
+        if: steps.today.outputs.exists == 'false' && steps.token.outputs.present == 'true'
+        continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -46,19 +56,21 @@ jobs:
             リポジトリ直下の CLAUDE.md の「手順」1〜7 に従って、issues/${{ steps.today.outputs.date }}.json を作り、
             issues/index.json（必要なら data/glossary.json・data/timeline.json）を更新してください。
             手順8（コミットとプッシュ）は後続のステップが行うので、git commit や git push はしないでください。
-            index.html は変更しないでください。
+            index.html と data/status.json は変更しないでください。
           claude_args: |
             --max-turns 120
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(date:*),Bash(cat:*),Bash(head:*)"
 
       - name: Validate JSON
-        if: steps.today.outputs.exists == 'false'
+        id: validate
+        if: steps.claude.outcome == 'success'
+        continue-on-error: true
         env:
           D: ${{ steps.today.outputs.date }}
         run: |
           test -f "issues/$D.json" || { echo "号のファイルが作られていません"; exit 1; }
           python3 -c "import json,glob;[json.load(open(f)) for f in glob.glob('**/*.json',recursive=True)]"
-          python3 - <<'PY'
+          python3 - <<'PYV'
           import json, os
           d = os.environ["D"]
           idx = json.load(open("issues/index.json"))
@@ -72,16 +84,55 @@ jobs:
                   assert lv in a["levels"], f"{a.get('id')} に {lv} がありません"
               assert a.get("sources"), f"{a.get('id')} に出典がありません"
           print("OK:", issue["title"], len(issue["articles"]), "本")
-          PY
+          PYV
 
+      # 成功なら号と data/status.json(ok) をコミット。
+      # 失敗（サブスク解除・トークン切れ・作成失敗）なら号は捨て、data/status.json に状況だけ書いてコミットし、
+      # ページ上部にお知らせを出す。ジョブは失敗扱いにして GitHub からメール通知が届くようにする。
       - name: Commit and push
         if: steps.today.outputs.exists == 'false'
         env:
           D: ${{ steps.today.outputs.date }}
+          TOKEN_PRESENT: ${{ steps.token.outputs.present }}
+          CLAUDE_OUTCOME: ${{ steps.claude.outcome }}
+          VALIDATE_OUTCOME: ${{ steps.validate.outcome }}
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$VALIDATE_OUTCOME" = "success" ]; then
+            state=ok; reason=""
+          else
+            git checkout -- issues data 2>/dev/null || true
+            git clean -fdq issues data
+            state=stopped
+            if [ "$TOKEN_PRESENT" != "true" ]; then
+              reason=auth
+            elif [ "$CLAUDE_OUTCOME" != "success" ] && [ -n "$EXEC_FILE" ] && [ -f "$EXEC_FILE" ] \
+                 && grep -Eiq '401|403|unauthori[sz]ed|authentication|invalid (bearer|oauth|token|api key)|oauth token|subscription|usage limit|rate.?limit' "$EXEC_FILE"; then
+              reason=auth
+            else
+              reason=error
+            fi
+          fi
+          STATE=$state REASON=$reason python3 - <<'PYS'
+          import json, os
+          d, state, reason = os.environ["D"], os.environ["STATE"], os.environ["REASON"]
+          msgs = {
+              "auth": "Claudeのサブスクリプションまたは認証トークンが使えないため、毎朝の自動更新を止めています。",
+              "error": "今朝の号を自動で作れなかったため、更新を見送りました。",
+          }
+          last = json.load(open("issues/index.json"))[0]["date"]
+          st = {"state": state, "reason": reason or None, "message": msgs.get(reason, ""),
+                "checked": d, "latest": last}
+          with open("data/status.json", "w") as f:
+              json.dump(st, f, ensure_ascii=False, indent=1)
+              f.write("\n")
+          print(st)
+          PYS
           git add issues data
-          git diff --cached --quiet && { echo "変更なし"; exit 0; }
-          git commit -m "Add issue $D"
-          git push origin HEAD:main
+          if ! git diff --cached --quiet; then
+            if [ "$state" = ok ]; then git commit -qm "Add issue $D"; else git commit -qm "Update status $D: $reason"; fi
+            git push origin HEAD:main
+          fi
+          if [ "$state" != ok ]; then echo "::error::号を作れませんでした（理由: $reason）"; exit 1; fi
