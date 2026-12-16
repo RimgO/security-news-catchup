@@ -1,7 +1,7 @@
 {
- "state": "stopped",
- "reason": "auth",
- "message": "Claudeのサブスクリプションまたは認証トークンが使えないため、毎朝の自動更新を止めています。",
+ "state": "ok",
+ "reason": null,
+ "message": "",
  "checked": "2026-12-16",
- "latest": "2026-12-15"
+ "latest": "2026-12-16"
 }

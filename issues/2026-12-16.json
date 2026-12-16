@@ -1,0 +1,250 @@
+{
+ "date": "2026-12-16",
+ "title": "2026年12月16日号",
+ "summary": "Ledger系ウォレットの乱数の欠陥で678個のビットコイン鍵が復元された研究と、Chrome・Appleの量子耐性に向けた証明書の動きを取り上げます。悪用中のvCenter・ONLYOFFICE、AIらしき攻撃者によるCitrix悪用にも注意が必要です。",
+ "articles": [
+  {
+   "id": "ledger-taproot-nonce",
+   "tag": "研究",
+   "hot": true,
+   "date": "2026年12月10〜15日",
+   "title": "署名の「使い捨て乱数」に偏り。Ledger系ウォレットのTaprootで678個の秘密鍵が復元され、約103BTCが危険に",
+   "levels": {
+    "hs": {
+     "lead": "ビットコインの「サイン」に使う乱数に偏りがあり、研究者が678人分の秘密の鍵を計算で取り出せたと報告されました。",
+     "body": "<p>ビットコインの送金では、本人だけが書けるサインを付けます。サインのたびに「使い捨ての乱数」を混ぜますが、これが<strong>毎回同じ癖を持っていると</strong>、たくさん集めたサインから秘密の鍵が逆算できてしまいます。</p><p>ハードウェアウォレットのLedgerは、機器の中の乱数づくりに欠陥があったと発表し、すでに直しました。送金したことのあるTaproot型アドレスの持ち主は、アプリを更新したうえで<strong>新しい口座に資産を移す</strong>よう案内されています。量子コンピュータとは関係のない、実装のミスです。</p>",
+     "fig": [
+      "乱数に癖があると鍵が割れる",
+      "lock"
+     ]
+    },
+    "it": {
+     "lead": "Ledgerは12月15日、OS内の乱数関数の欠陥がSchnorr署名のnonceに偏りを生んだとする技術報告を公表しました。",
+     "body": "<ul><li>原因：Ledger OSの関数<code>cx_bn_rng()</code>が、40バイトの乱数を64バイトの数に読み込み、残りを0のまま剰余計算したため、下位6ビットが常に同じ値になった。</li><li>影響：この値をnonceに使うアプリでは、同じ鍵のおよそ52個の署名から秘密鍵を復元できる。</li><li>研究側：Fraunhofer SITなど独の研究者が約3.1億件のTaproot署名を調べ、678個の鍵（約102.83BTC）を復元。論文はNDSS 2027採択と報じられている。</li><li>Ledgerは、研究者の観測した偏りと自社の欠陥が同一かどうかは示されていない（Rizzo氏は「整合的」と述べた）。</li></ul>",
+     "fig": [
+      "署名の乱数が読まれる流れ",
+      "flow"
+     ]
+    },
+    "pro": {
+     "lead": "BIP340のnonce生成を守らない実装（Ledgerでは乱数関数の欠陥）により、Taproot鍵が少数の署名から復元可能でした。",
+     "body": "<ul><li>Ledger：Bitcoin Taprootアプリ2.5.1以前（Nano Sは2.2.9以前）のほか、Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi、Solarが影響対象。回復フレーズとハードウェアTRNGは影響なし。</li><li>2.6.0（11月12日）で合成nonce（BIP340推奨）に変更。ただしLedgerは一般的な強化であり本件への対応ではないと説明。12月11日にNano S向け修正とOS側の根本修正を配布。通報は12月10日にバグ報奨金で受領。</li><li>研究全体：約107億件の署名・7つの出所から410,566個の鍵を復元（大半はCardanoの空の単回用鍵）。Taprootの678鍵が回収資金の98%を占める。復元に使われたソフトウェアは非公表。</li><li>Solanaでは別の欠陥でnonceを共有する鍵の組があり、6月に資金が移された。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "Ledgerの案内",
+      "head": [
+       "状況",
+       "対応"
+      ],
+      "rows": [
+       [
+        "bc1pで2.6.0より前のアプリから送金した",
+        "アプリ更新→新しい回復フレーズへ移動"
+       ],
+       [
+        "同じTaprootアカウントの次のアドレスへ移す",
+        "不十分"
+       ],
+       [
+        "受け取っただけ",
+        "影響なし"
+       ]
+      ]
+     }
+    }
+   },
+   "opinion": "見方：量子計算機が無くても、乱数1つの実装ミスで署名方式は破れます。耐量子暗号へ移る際も、新方式の乱数・実装品質が最初の落とし穴になり得ます。",
+   "sources": [
+    {
+     "name": "Ledger：技術報告（OS randomness and signatures, 2026-12-15）",
+     "url": "https://www.ledger.com/blog-os-randomness-signatures-technical-report"
+    },
+    {
+     "name": "The Hacker News：Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys（2026-12-15）",
+     "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html"
+    },
+    {
+     "name": "arXiv：研究論文（THN記事に記載）",
+     "url": "https://arxiv.org/abs/2612.18307"
+    }
+   ]
+  },
+  {
+   "id": "chrome-quantum-root-program",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月4〜13日",
+   "title": "Chromeが「量子耐性ルート」の方針を公表。大きな署名を毎回送らない証明書（MTC）で",
+   "levels": {
+    "hs": {
+     "lead": "ウェブサイトの「本人確認書」を、量子コンピュータの時代にも通用する形に変える準備が進んでいます。",
+     "body": "<p>量子に強い署名は<strong>サイズが大きい</strong>ため、そのまま使うとウェブの表示が遅くなるおそれがあります。そこで、認証局がまとめて署名した「名簿」を作り、各サイトの証明書には<strong>名簿に載っている証拠だけ</strong>を付ける方法（MTC）が考えられています。</p><p>GoogleのChromeは、この方法の認証局が守るべき条件をまとめた方針を公表しました。</p>",
+     "fig": [
+      "大きな署名を毎回送らない工夫",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "GoogleはChrome Quantum-resistant Root Program方針v1.0.0（12月4日付）を公開しました。",
+     "body": "<ul><li>MTC（Merkle Tree Certificates）：認証局が木構造に署名し、各証明書は個別の署名の代わりに包含証明を持つ。大きなPQ署名をほとんどのTLSハンドシェイクから外せる。</li><li>Let's Encryptは12月3日、MTCの一般提供を2027年2月上旬に目指すと表明（ブラウザ側との調整次第）。</li><li>方針の概要：ACME（RFC 8555）とRFC 9773対応が必須、証明書の有効期間は7日または47日、第三者の「ミラー」運用者が副署名する。</li></ul>",
+     "fig": [
+      "MTCの仕組み",
+      "flow"
+     ]
+    },
+    "pro": {
+     "lead": "Chrome量子耐性ルートストアはMTC CAのみで構成。共署名鍵はML-DSA-44。",
+     "body": "<ul><li>共署名鍵は3〜6本（有効1本以上、オフライン予備2本）。HSMはFIPS 140-3 Level 3またはCC EAL4+。2029年1月1日以降、新規鍵のHSMはML-DSAとML-KEMを含むCMVP認証が必要。</li><li>初期申請者は2026年2月1日より前に「usable」なCTログを運用していること。ログのissuance成功率は72時間で99.9%、30日で99.0%。ミラーは10分以内に共署名データを公開。</li><li>独立ミラー1つ以上の副署名が必要。年次の第三者監査は当面免除。段階導入（phase-in）の可能性が明記されたが、具体的な日程は方針に無い。</li><li>別件：Mozillaは12月10日にP-256 CAの扱いを更新（MTCとは別）。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：「署名を小さくする」設計が、鍵の入れ替えと同じくらい大事になってきました。ただしクライアントが最新の木データを持てるかなど、運用上の課題は残ります（Marin Ivezic氏の分析）。",
+   "sources": [
+    {
+     "name": "Chrome Root Program：Quantum-resistant Root Program Policy v1.0.0",
+     "url": "https://googlechrome.github.io/chromerootprogram/cqrp/policy/"
+    },
+    {
+     "name": "Let's Encrypt（2026-12-03）",
+     "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html"
+    },
+    {
+     "name": "PostQuantum.com：Chrome Publishes Its Quantum-Resistant Root Policy",
+     "url": "https://postquantum.com/security-pqc/chrome-quantum-root-program-merkle-tree-certificates/"
+    }
+   ]
+  },
+  {
+   "id": "apple-p256-ca-phaseout",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月10〜13日",
+   "title": "AppleもP-256のCA鍵を段階的に廃止。2027年1月15日と3月15日に節目",
+   "levels": {
+    "hs": {
+     "lead": "ウェブサイトの安全を保証する会社（認証局）が使う「鍵の種類」の入れ替え期限が決まってきました。",
+     "body": "<p>Appleは、認証局が使う特定の種類の鍵（P-256）を段階的に使えなくします。量子に備えた大掃除の第一歩です。</p><p>サイトを運営する人は、<strong>自分の証明書を出している会社がいつ切り替えるか</strong>を確かめておくと安心です。</p>",
+     "fig": [
+      "期限までに順番に切り替える",
+      "flow"
+     ]
+    },
+    "it": {
+     "lead": "AppleのRoot Program policy v2.1で、P-256鍵を持つCA証明書の段階的な廃止が示されました。",
+     "body": "<ul><li>12月10日：P-256鍵で新しい下位CA証明書に署名することを禁止（発効済み）。</li><li>2027年1月15日：P-256鍵でサーバ証明書を署名することを禁止。</li><li>2027年3月15日：P-256鍵を含む既存CA証明書をすべての用途で不信任とする予定。</li><li>S/MIME（メール）の証明書は有効期間が長く、期限切れが合図にならない点に注意。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "3月15日の不信任は、利用者証明書の鍵種別に関係なく適用されます。",
+     "body": "<ul><li>P-256のCAが発行したP-384等の証明書も影響を受ける。Appleは、P-256のサブスクライバ鍵の発行も直ちに止めることを推奨。</li><li>報道によれば、ChromeのRoot Storeでも同じ3月に、MicrosoftとMozillaも3月を設定。Cloudflareは管理証明書を2027年1月15日までに再発行する方針。</li><li>これは従来方式内の更新で、耐量子対応そのものではない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "PostQuantum.com：Apple Starts Phasing Out P-256 CA Keys（二次情報）",
+     "url": "https://postquantum.com/security-pqc/apple-root-program-p256-ca-deadlines/"
+    },
+    {
+     "name": "Apple Root Program policy v2.1（GitHub）",
+     "url": "https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62"
+    }
+   ]
+  },
+  {
+   "id": "kev-vcenter-onlyoffice",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月15日（米国）",
+   "title": "CISAが悪用中のVMware vCenterとONLYOFFICEの重大欠陥をKEVに追加。vCenterは日本の機器も標的に",
+   "levels": {
+    "hs": {
+     "lead": "会社のパソコン管理や文書共有に使うソフトの欠陥が、実際に悪用されているとして米国の機関が警告しました。",
+     "body": "<p>CISAは12月15日、仮想サーバーの管理ソフト（VMware vCenter Server）と、文書共有ソフト（ONLYOFFICE Workspace）の欠陥を「悪用が確認された脆弱性」の一覧に加えました。</p><p>vCenterでは、<strong>ログイン無しで管理者の権限</strong>を奪える欠陥が、日本国内の機器への攻撃で使われたと報告されています。どちらも修正版が出ているので、使っている組織は更新を急いでください。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CVE-2026-123903（vCenter、CVSS 9.8）とCVE-2026-142119（ONLYOFFICE、CVSS 9.8）が追加され、米連邦機関の対処期限は12月18日です。",
+     "body": "<ul><li>vCenter：vmdirの認証不備。認証なしで管理者アカウントを作れる。2026年11月に修正済み。日本の未修正vCenter 8.0.0が攻撃を受けたとHive Proが報告。</li><li>ONLYOFFICE：Mono上のCommunity Server 12.9.0より前が対象。ViewStateの検証が無効でBinaryFormatterにより任意コマンドが実行される。</li><li>対処：12.9.0以降へ更新。難しい場合はenableViewStateMacを有効にして固有のmachineKeyを設定。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "両件とも認証なしのRCE／認証回避。vCenterはSAML署名鍵の窃取でGolden SAMLのおそれがあります。",
+     "body": "<ul><li>vCenter：攻撃者は「Service Monitor」（svcmon）という管理者を作成し、SSOディレクトリ（1,500件超）とSAMLトークン署名の秘密鍵を持ち出したとHive Pro。vSphere Client／REST／VAMI／SSHへの追加侵入は失敗とされる。攻撃は公開から5日後で、AI支援とされるが帰属は不明。</li><li>ONLYOFFICE：Barricade Cyberが10月上旬に対応中に発見しゼロデイ悪用。Web.configの既定がenableViewStateMac=falseかつmachineKey未定義。Webシェルとreverse_sshが確認された。</li><li>確認すべき痕跡：vCenterの不審な管理者（svcmon等）、ONLYOFFICEの/Auth.aspxへのPOST集中と/var/www/onlyoffice/下の不審なファイル。</li></ul>",
+     "fig": null,
+     "table": {
+      "title": "KEV追加（2026-12-15）",
+      "head": [
+       "CVE",
+       "製品",
+       "連邦機関の期限"
+      ],
+      "rows": [
+       [
+        "CVE-2026-123903",
+        "Broadcom VMware vCenter Server",
+        "2026-12-18"
+       ],
+       [
+        "CVE-2026-142119",
+        "ONLYOFFICE Workspace",
+        "2026-12-18"
+       ]
+      ]
+     }
+    }
+   },
+   "opinion": "見方：攻撃が「公開から5日」と速くなっています。重大な欠陥は、修正版が出てから数日以内に適用する体制が要ります。vCenterの管理者作成の痕跡は、更新後にも確認してください。",
+   "sources": [
+    {
+     "name": "CISA：Adds Two Known Exploited Vulnerabilities to Catalog（2026-12-15）",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "The Hacker News：CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws",
+     "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+    },
+    {
+     "name": "Hive Pro：AI-driven actor hijacks vCenter SSO（THN記事に記載）",
+     "url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903"
+    }
+   ]
+  },
+  {
+   "id": "citrix-svm-ai-agent",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月15日",
+   "title": "Citrix NetScaler SVMの認証回避（CVE-2026-141110）を、AIエージェントとみられる攻撃者が6時間で悪用",
+   "levels": {
+    "hs": {
+     "lead": "修正されたばかりのネットワーク機器の欠陥を、AIらしき攻撃者がすぐに突いたと報告されました。",
+     "body": "<p>CitrixのNetScalerという機器の管理画面に、ログイン無しで入れる欠陥が見つかり、修正版が出ました。セキュリティ会社は、<strong>AIの攻撃ツールのような動き</strong>の攻撃者が約6時間にわたり設定情報を盗んだと報告しています。</p><p>管理画面をインターネットに出さないことと、更新が大切です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Defused Cyberが、CVE-2026-141110（CVSS 9.4）を悪用する疑いのAIエージェント型の活動を報告しました。",
+     "body": "<ul><li>条件：NetScaler SVMの管理インターフェイスへ到達できること。</li><li>報告された動き：公開PoCの実行のあと、偵察、設定の窃取、外向き通信の確認、バインドシェル、改ざん。3つのIPを回しながら6時間。</li><li>対処：修正版へ更新し、SVMの管理インターフェイスを信頼できないネットワークへ公開しない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "修正版：SVM・ADC・Gatewayとも14.1-73.64以降、13.1-64.43以降。FIPSやNDcPPは別番号です。",
+     "body": "<ul><li>ADC 14.1-FIPSは14.1-73.64 FIPS以降、13.1-FIPS／13.1-NDcPPは13.1-37.296以降。アドバイザリはCTX697390。</li><li>修正日と、IOC、報告の独立した確認は、参照した記事には無い。帰属は「疑い」の段階。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：同じ週に、vCenterでも「AI支援」の攻撃が報告されました。ただしどちらも報告元1社の観測で、AIの関与の程度は慎重に見る必要があります。",
+   "sources": [
+    {
+     "name": "The Hacker News：Suspected AI Agent Exploits Critical Citrix NetScaler Flaw",
+     "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+    },
+    {
+     "name": "Citrix：Security Bulletin CTX697390",
+     "url": "https://support.citrix.com/external/article/CTX697390"
+    }
+   ]
+  }
+ ]
+}
