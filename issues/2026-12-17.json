@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-17",
+ "title": "2026年12月17日号",
+ "summary": "CiscoのVPN機器で悪用中のCVSS 10.0の欠陥と、RedisのGitHub侵害による署名鍵の懸念を取り上げます。Nixの耐量子署名の安定化、SAPとLinuxの欠陥も紹介します。",
+ "articles": [
+  {
+   "id": "cisco-asa-ftd-cvss10",
+   "tag": "脆弱性",
+   "hot": true,
+   "date": "2026年12月15日（米国）",
+   "title": "Cisco ASA・FTDのVPNに、悪用中のCVSS 10.0の欠陥（CVE-2026-131524）。回避策なし",
+   "levels": {
+    "hs": {
+     "lead": "会社や学校のVPNに使われるCiscoのファイアウォールで、ログイン無しに乗っ取れる欠陥が実際に悪用されています。",
+     "body": "<p>CiscoのASAとFTDというネットワーク機器で、<strong>遠隔からログイン無しに機器の管理者権限でプログラムを動かせる</strong>欠陥が見つかり、すでに悪用されています。VPN（外から社内に入る入口）を有効にしている機器が対象です。</p><p>「設定で防ぐ」方法は無く、<strong>修正版へ更新する</strong>ことが唯一の対策です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CVE-2026-131524（CVSS 10.0）は、VPN用Webサーバの欠陥です。CISAがKEVに追加しました。",
+     "body": "<ul><li>条件：SSL VPN、またはクライアントサービス付きIKEv2リモートアクセスVPNが有効。</li><li>影響：未認証の攻撃者がrootでコード実行、または機器を停止できる。</li><li>悪用：Ciscoは11月に悪用を把握。攻撃者や被害数、開始時期は公表されていない。</li><li>CISAは12月15日にKEVへ追加。米連邦機関の期限は土曜日（12月19日）と報じられた。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "ASA 9.16.1以降・FTD 7.0.0以降の多数のリリースが影響対象です。修正は9月16日の強化版に含まれていました。",
+     "body": "<ul><li>ASA：9.20は9.20.4.54、9.22は9.22.3.50、9.24は9.24.10.3。9.18以前と9.23は修正版へ移行。</li><li>FTD：7.4は7.4.12-HZ-3、7.6は7.6.10-ES-1、10.1は10.1.1-F-2（Secure Firewall 200）または10.1.1-E-1。7.4.13と7.6.11は2027年1月予定。</li><li>回避策なし。Cisco Secure Accessは対応済みで利用者の作業は不要。Secure FMCは影響なし。</li><li>別のSSL VPN欠陥4件（CVE-2026-131525〜131527、131529。CVSS 5.3〜7.4）も同時に公表。認証回避やセッション乗っ取りに関わるが、悪用は未確認。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：9月の修正版が実質的な修正でしたが、独立したCVEとなったのは12月でした。CVEの公表日だけで「対応済み」を判断せず、リリース番号を直接確認する必要があります。",
+   "sources": [
+    {
+     "name": "The Hacker News：Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+     "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+    }
+   ]
+  },
+  {
+   "id": "determinate-nix-ml-dsa",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月16日",
+   "title": "NixのビルドをML-DSAで署名。Determinate Nix 3.25.0で耐量子署名が安定版に",
+   "levels": {
+    "hs": {
+     "lead": "ソフトウェアの「本物の印」を、量子コンピュータにも強い方式で付けられるようになりました。",
+     "body": "<p>パソコンのソフトを作って配る仕組み（Nix）で、配布物に付ける署名を<strong>量子に強い方式</strong>にできるようになりました。今までの方式は引き続き使えるので、少しずつ切り替えられます。</p>",
+     "fig": [
+      "署名を新方式へ切り替える",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "Determinate Nix 3.25.0で、ML-DSAによるストア署名が実験機能から外れました。",
+     "body": "<ul><li>対応：ML-DSA-87（CNSA 2.0。新しい鍵に推奨）、ML-DSA-44／65、ECDSA P-384。既定は今もEd25519。</li><li>鍵は<code>nix key generate-secret --key-type ml-dsa-87</code>で作り、受け取る側の<code>trusted-public-keys</code>に公開鍵を加える。</li><li>FlakeHub Cacheは現在Ed25519署名。数週間以内にML-DSA-87署名を追加し、Ed25519は非推奨にする計画（利用は可能のまま）。接続は既にハイブリッド耐量子鍵交換。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CNSA 2.0準拠の署名鍵としてML-DSA-87を推奨。3.21.0で実験導入、3.25.0（12月16日）で安定化。",
+     "body": "<ul><li>アップグレード：<code>sudo determinate-nixd upgrade</code>。署名は<code>secret-key-files</code>または<code>nix store sign --key-file</code>。</li><li>鍵はPEMへ変換でき、OpenSSLなどと併用できる。</li><li>ブログに性能やサイズの数値は無い。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：ビルド成果物の署名は、通信より長く保管されるため、早い移行が意味を持ちます。一方で、今回の話は1ツールの対応で、広い普及を示すものではありません。",
+   "sources": [
+    {
+     "name": "Determinate Systems：Post-quantum signatures are now stable in Determinate Nix",
+     "url": "https://determinate.systems/blog/determinate-nix-cnsa-stable"
+    }
+   ]
+  },
+  {
+   "id": "redis-github-signing-key",
+   "tag": "速報",
+   "hot": false,
+   "date": "2026年12月13〜17日",
+   "title": "Redisの技術者2人のGitHub権限が悪用され、Linuxパッケージ署名鍵が露出した可能性。今月3件目の同種事案",
+   "levels": {
+    "hs": {
+     "lead": "ソフトを配る会社の開発用の鍵が盗まれ、配布の信頼に関わる鍵が危うい状態になりました。",
+     "body": "<p>Redisは、技術者2人のGitHubの認証情報が使われて、<strong>秘密情報を取り出すための仕掛け</strong>が複数の保管庫に仕込まれたと認めました。パッケージの「本物の印」に使う鍵も、仕掛けから読める状態だったと報じられています。</p><p>鍵が実際に盗まれたかは、まだ分かっていません。Redisを自動更新している場合は、案内が出るまで更新を止めると安全です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Redisは12月16日、攻撃を認める声明を出しました。侵入は12月13日に始まったとしています。",
+     "body": "<ul><li>攻撃者は9つのリポジトリに、約15分で27件のコミット（秘密情報を出力するワークフロー26件と確認用1件）を押し込んだ。</li><li>顧客影響：26件の小規模データベースから8.4MBのバックアップが取られた。連絡済み。</li><li>12月14日にトークンを失効。12月15日までに208のリポジトリでGitHub Actionsを停止。</li><li>対処：12月14日以降のRedisパッケージ・イメージ・Terraformプロバイダの更新を止め、バージョンを固定する。APTの署名検証は有効のままにする。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "memtier_benchmarkの12月8日リリースの署名ジョブが、ブランチ制限のない「Build」環境でpackages.redis.ioのAPT署名鍵を読み込んでいました（Aikido）。",
+     "body": "<ul><li>鍵を複製しても、偽パッケージの配布には保管先への書き込み権限も要る。鍵が複製されたかはRedisの声明に無い。交換が進行中。</li><li>危険の可能性：AWS鍵、GitHub Appの秘密鍵2本、jsonpath_rsの公開用トークン、OpenAIとClaude Codeのトークン。</li><li>Terraformプロバイダ2.21.0は、攻撃期間中にタグ操作で開始。Aikidoは変更を通常の内容とみるが、Redisによる照合は未完。</li><li>Redis 8.2／8.4／8.6／8.8の公式イメージは、書き込み保護のないタグからモジュールをビルドする。redis:8と8.10はチェックサム固定。</li><li>12月5日のHashiCorp、翌日のbexに続く、同種の手口の事案。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：共通のテンプレートが使われても、同一の攻撃者とは限りません。署名鍵を扱うジョブには、ブランチ制限と承認を必須にする設計が要ります。",
+   "sources": [
+    {
+     "name": "The Hacker News：Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key",
+     "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+    }
+   ]
+  },
+  {
+   "id": "sap-netweaver-saml-bypass",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月16日",
+   "title": "SAP NetWeaver ABAPのSAML認証回避（CVE-2026-120017、CVSS 10.0）が悪用。特権アカウントを狙う",
+   "levels": {
+    "hs": {
+     "lead": "会社の基幹システムで使われるSAPのログイン確認の欠陥を、攻撃者が突いています。",
+     "body": "<p>SAPの製品は、ログインの際の「証明書類」の署名を確認していませんでした。そのため、<strong>偽の書類で管理者になりすませる</strong>状態でした。修正は11月に出ていて、更新が遅れている会社が狙われています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Onapsisは、12月第2週にCVE-2026-120017の悪用を検知したと報告しました。",
+     "body": "<ul><li>原因：SAML 2.0サービスプロバイダが受け取る応答の署名を検証していない。</li><li>手口：メタデータを取得し、Fiori launchpadを開き、署名なしの偽応答を送って、DDICやSAP*などの特権ユーザーを名乗る。</li><li>公開された攻撃コードは無く、攻撃者は自前のツールを使っているとOnapsisは述べる。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "対象はSAP NetWeaver AS ABAPとABAP Platform。影響を受けるバージョンは参照した記事に無い。",
+     "body": "<ul><li>前提：ACSまたはSAML 2.0を有効にしたICFサービスへ到達でき、既存ユーザー名を知っていること。</li><li>見るべき痕跡：/sap/saml2/sp/metadataへのアクセスと、/sap/bc/ui2/flp。ACSへの署名なし応答。</li><li>修正は11月のSAPセキュリティノート。番号は未確認のため、SAPの公式案内で確認してください。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：修正から約1か月で悪用が始まりました。公開PoCが無くても、攻撃者が自作できる速さになっています。",
+   "sources": [
+    {
+     "name": "The Hacker News：Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+    }
+   ]
+  },
+  {
+   "id": "linux-dirty-wrap",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月14〜16日",
+   "title": "Linuxのkernel TLSに「Dirty Wrap」（CVE-2026-145930）。一般ユーザーがroot権限を得られ、PoCも公開",
+   "levels": {
+    "hs": {
+     "lead": "Linuxの一般ユーザーが、管理者の権限を手に入れられる欠陥が公開されました。",
+     "body": "<p>OSの内側で暗号通信を扱う部分（kTLS）の欠陥です。管理者権限を得るための<strong>実証コードも公開されています</strong>。まだ悪用の報告は無いとされますが、複数の人が使うサーバーでは更新が大切です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CVE-2026-145930は、2018年12月からあるkTLSのコードの欠陥で、kernel 4.20以降が対象です。",
+     "body": "<ul><li>効果：読み取り専用のプログラムが、ファイルのページキャッシュを書き換え、メモリ上の/bin/suを差し替えられる。ディスク上のファイルは変わらない。</li><li>Ubuntu、Debian、RHEL、Fedoraなどの既定設定で権限昇格。UbuntuのDockerコンテナからの脱出も報告された（ホストがkTLSを読み込み済みの場合）。</li><li>悪用の報告はまだ無い。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "安定版の修正：6.1.195、6.6.165、6.12.122、6.18.68、7.3.9。主線は7.4-rc6。",
+     "body": "<ul><li>Debian：不安定版とtrixieに修正。bookwormは公表時点で未修正。Red Hat：Important、暫定CVSS 7.8、修正パッケージは未掲載。Ubuntuは情報なし。</li><li>暫定対策（発見者）：modprobe設定でtlsを禁止して取り外す。ブラックリストだけでは、bondingがtlsを読み込むため不十分。kTLSを使うプログラムは使えなくなる。</li><li>発見者のJuan Agustin Niccolini氏は、LLMを使った監査で見つけたと述べる。Kyle Zeng氏らも独立に報告。CVE-2024-0646は同じコードの不完全な修正だった。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：LLMを使った監査で見つかる古い欠陥は、今後も増えるかもしれません。ただし、今回の1件だけで傾向とは言えません。",
+   "sources": [
+    {
+     "name": "The Hacker News：New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+     "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+    }
+   ]
+  }
+ ]
+}
