@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-18",
+ "title": "2026年12月18日号",
+ "summary": "AIが書いたとされる楕円曲線暗号への攻撃論文は、実用性が未確認です。FortiWebとBarracudaの悪用中の欠陥、Drupalの情報漏えい欠陥も取り上げます。",
+ "articles": [
+  {
+   "id": "ai-ecdlp-preprint",
+   "tag": "研究",
+   "hot": true,
+   "date": "2026年12月16〜17日",
+   "title": "AIが書いたとされる「楕円曲線暗号を解く古典アルゴリズム」の論文が公開。実用性は未確認で、現時点の見積もりでは既存の攻撃より遅い",
+   "levels": {
+    "hs": {
+     "lead": "ビットコインなどの暗号を、量子コンピュータなしで破れるかもしれないと主張する論文が出ました。ただし、正しいかどうかはまだ確かめられていません。",
+     "body": "<p>清華大学の研究者が、AIの助けを借りて書いたという論文を公開しました。暗号の土台になっている<strong>数学の難問</strong>を、これまでより速く解く方法だと主張しています。</p><p>ただ、論文自身の見積もりでは、必要な計算量は今ある攻撃より大きく、実際に鍵が破られた例もありません。慌てる段階ではありませんが、暗号の入れ替えを急ぐ理由の一つとして注目されています。</p>",
+     "fig": [
+      "古い鍵を新しい方式へ入れ替える",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "論文は、楕円曲線の離散対数問題（ECDLP）を解く古典アルゴリズムで、準指数時間だと主張しています。",
+     "body": "<ul><li>著者：清華大学のKaiyi Zhang氏（ポスドク）。OpenAI Codexが設計・数学・証明・執筆の多くを担ったと明記され、「人間が確認し理解し終えた部分は無い」とも書かれている。</li><li>確認状況：存在証明（定数は未指定）はLeanで機械検証され、外部の検証器2つが受理。主張する鋭い上界は、全体の形式証明が未了。</li><li>実用性：著者の概算で256ビット曲線は約2^151演算。現在最良の約2^128演算より大きい。実機での測定や鍵の復元例は無い。</li><li>NISTは12月3日の声明で、PQC標準への信頼は変わらず、移行を加速するよう勧めた。これは本論文への言及ではない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "対象はECDLP（secp256k1などを含む）で、ML-KEM／ML-DSAのような格子系とは別の問題です。主張が正しくても、PQC標準への直接の影響は示されていません。",
+     "body": "<ul><li>論文：hexagonmath.org/2612.02490v1。機械検証済みなのは「定数未指定の存在」のみ。鋭い上界（sqrt12版）は部分検証。独立の検証者は3節を確認し、18件の不具合は自作コードのものだったと報告したが、主張の上界の節は未検証。</li><li>関連：Ethereum財団は12月6日にBN254を安全でないものとして扱うよう勧告。同財団の研究者は、未公表の別の攻撃があると述べたが、詳細は不明。</li><li>Ethereumの移行計画：Hegotáを2027年第1四半期、耐量子化を2027年上半期と設定。第2の耐量子テストネットは12月18日が目標。</li><li>NISTは「より積極的な廃止時期の改訂」を近く公表するとしている（日付は未公表）。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：AIが書いた未検証の論文は、正否が確定するまで「可能性の一つ」として扱うのが妥当です。一方で、数値が現実的でなくても、暗号の入れ替えを後回しにしない理由にはなります。",
+   "sources": [
+    {
+     "name": "The Hacker News：AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+     "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
+    },
+    {
+     "name": "NIST：Statement on the Implications of Recent Research on Cryptographic Security",
+     "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+    }
+   ]
+  },
+  {
+   "id": "fortiweb-auth-bypass",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月15〜17日",
+   "title": "FortiWebの認証回避（CVE-2026-142383、CVSS 9.8）が悪用中。パッチ後も残る管理者アカウントに注意",
+   "levels": {
+    "hs": {
+     "lead": "Webサイトを守る機器の管理画面に、ログイン無しで入れる欠陥が悪用されています。",
+     "body": "<p>FortiWebは、Webサイトへの不正なアクセスを防ぐ機器です。その管理画面の欠陥で、<strong>攻撃者が管理者になりすませる</strong>状態でした。</p><p>更新しても、攻撃者がすでに作った「裏口の管理者アカウント」は消えません。更新の後に、見覚えのないアカウントが無いかも調べる必要があります。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "GUIのパストラバーサルにより、未認証の攻撃者が管理者として要求を実行できます。CISAは12月16日にKEVへ追加しました。",
+     "body": "<ul><li>米連邦機関の修正期限は12月19日。</li><li>Lava Securityによると、12月15日にハニーポットで悪用を検知。攻撃者は裏口の管理者アカウントを作った。</li><li>約1日後の侵入では、2時間もたたずに設定を取得し、保存されたパスワードを回収して、WAFの背後の社内アプリにログインした。</li><li>管理インターフェースをインターネットに出さないこと。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "修正版：8.0.6、7.6.10、7.4.14、7.2.13以降。",
+     "body": "<ul><li>影響：8.0.2〜8.0.5、7.6.5〜7.6.9、7.4.10〜7.4.13、7.2.12。</li><li>観測されたアカウント名：atlas_poc_c7e7f496、test_admin、wafadmin、sys_admin など。</li><li>攻撃元の1つは194.127.166.240。同IPは2.5時間以上、設定の抽出と内部サーバの探索を行い、管理コンソールに120回超のパスワード試行をした。</li><li>パッチは入口を塞ぐだけで、作成済みのアカウントは残る。兆候があれば秘密情報を交換する。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：境界の防御機器そのものが入口になる事案が続いています。更新と同時に、管理者一覧の点検と、管理画面の公開範囲の見直しをするべきです。",
+   "sources": [
+    {
+     "name": "The Hacker News：Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
+    }
+   ]
+  },
+  {
+   "id": "barracuda-esg-cmd-injection",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月17日",
+   "title": "Barracuda Email Security Gatewayのコマンド注入（CVE-2026-151754、CVSS 9.2）が悪用。root奪取やログ消去も",
+   "levels": {
+    "hs": {
+     "lead": "メールを守る機器に、ログイン無しで命令を実行される欠陥が見つかり、すでに悪用されています。",
+     "body": "<p>メールの安全確認をする機器（Barracuda ESG）が、記録（ログ）に混ぜられた<strong>不正な命令</strong>を実行してしまう欠陥です。攻撃された機器は限られているとされますが、数や被害の中身は公表されていません。</p><p>更新をしても、すでに仕込まれたものは消えません。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "ログを扱う部品が認証を確認せず、細工した文字列を実行してしまいます。Mandiantが報告しました。",
+     "body": "<ul><li>Barracudaは「限られた数のESGで悪用を確認」と説明。攻撃者はroot権限を得て、永続的なファイルを置き、ログを消したと報じられた。</li><li>修正前の悪用開始時期、被害数、メールや認証情報への到達は未公表。</li><li>記事の時点でKEVには未掲載。ただし、掲載が無いことは攻撃が無い証拠にならない。</li><li>確認する点：見覚えのないファイルや定期実行、ログの欠落。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "9.4.0.033より前の全ファームウェアが対象。9.4・9.3・9.2はパッチBNSF-40690、9.1以前は修正を出さず9.4.0.033へ移行です。",
+     "body": "<ul><li>Mandiantの勧告：MNDT-2026-0059。Webサービスの権限で実行され、rootへの昇格もありうる。</li><li>パッチは3系統に共通のため、バージョン番号だけでは未適用と言えない。BNSF-40690の適用を確認する。</li><li>9.4への移行：以前のベイジアンDBは使えず再学習が要る。rsa-sha1のDKIM署名は検証に失敗する。</li><li>11月2日に公表された別の2件の欠陥とは別物で、その修正では直らない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：パッチ配信が自動でも、設定で止めている機器や、サポート終了の系統が残ります。機器の一覧と更新状況を、先に把握しておくことが前提です。",
+   "sources": [
+    {
+     "name": "The Hacker News：Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+    }
+   ]
+  },
+  {
+   "id": "drupal-jsonapi-exploited",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月16〜17日",
+   "title": "DrupalのJSON:APIに、悪用中の重大な欠陥（CVE-2026-154269）。非公開データが読まれるおそれ",
+   "levels": {
+    "hs": {
+     "lead": "Webサイトを作る仕組みDrupalで、見せてはいけない情報が外から読まれる欠陥が悪用されています。",
+     "body": "<p>Drupalの「JSON:API」という機能を入れているサイトが対象です。ログイン無しで、<strong>非公開のデータの一部</strong>を読まれるおそれがあります。内容の書き換えや乗っ取りは、勧告には書かれていません。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "アクセス確認の不足による情報漏えいです。Drupalの開発チームは「悪用されている」と述べました。",
+     "body": "<ul><li>対象：JSON:APIモジュールを入れたサイトだけ。</li><li>Drupalの危険度の尺度で25点中17点。</li><li>すぐ更新できない場合は、JSON:APIの削除が案として挙げられた（分離型のフロントエンドは動かなくなる）。</li><li>悪用の件数、開始時期、盗まれたデータは未公表。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "修正版：12.0.1、11.5.1、11.4.15。Drupal 10は10.6.24を一度入れてから11.4以上へ移行です。",
+     "body": "<ul><li>11.3以前と、Drupal 8・9はサポート終了で修正無し。Drupal 10も、10.6.24が最後の修正版。</li><li>Drupal Steward（防御サービス）は一部の攻撃経路だけを覆う。更新は必要。</li><li>Drupal 10の更新後、深くネストしたJSON:API要求でHTTP 500や遅延が出ることがある。11.4.15以降を推奨。</li><li>関連：貢献モジュールのJSON:API Resources（CVE-2026-154272、1.10.0で修正）とGraphQL（CVE-2026-154271）。</li><li>今年悪用が報告されたDrupalコアの欠陥は4件目。発見元の1つはAnthropicのOSS Scanner。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "The Hacker News：Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+     "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
+    }
+   ]
+  }
+ ]
+}
