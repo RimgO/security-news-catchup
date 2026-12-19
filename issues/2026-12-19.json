@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-19",
+ "title": "2026年12月19日号",
+ "summary": "IBMのPQCロードマップと、AI関連の研究を受けた移行前倒しの動きを整理します。Mitel、ServiceNowの悪用中の欠陥と、1Passwordの侵害の経緯も取り上げます。",
+ "articles": [
+  {
+   "id": "ibm-pqc-roadmap-trust-roots",
+   "tag": "解説",
+   "hot": true,
+   "date": "2026年12月7日（続報）",
+   "title": "IBMが耐量子暗号（PQC）の移行ロードマップを公表。AI関連の研究を受け、政府とIT各社が移行の前倒しを呼びかける",
+   "levels": {
+    "hs": {
+     "lead": "暗号を新しい方式に入れ替える計画を、IBMが公表しました。入れ替えを急ぐよう、政府と大手IT企業が呼びかけています。",
+     "body": "<p>今の暗号は、将来の量子コンピュータで破られるおそれがあります。そこで世界中で、<strong>新しい方式への入れ替え</strong>が進んでいます。</p><p>11月30日にAnthropicが、新しい方式の土台の数学を解く方法についての論文を公開しました。ただし理論上の話で、実行には非常に大きな量子コンピュータが必要です。今すぐ危険になるという意味ではありません。</p>",
+     "fig": [
+      "古い鍵を新しい方式へ入れ替える",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "IBMは12月7日にPQC移行のロードマップを公表しました。実行は2025年に始まり、2030年以降も続く計画です。",
+     "body": "<ul><li>2022〜2024年は移行の進め方の整理とNISTの3方式への貢献。2025年から実行段階。</li><li>11月30日、AnthropicがML-DSAとML-KEMの基礎にある数学の問題を解く方策についての論文4本を公開。理論的な結果で、実行には誤り耐性のある量子コンピュータが必要とされ、差し迫った脅威ではないと報じられている。</li><li>12月2日ごろ、CISA、NSA、国家サイバー長官室（ONCD）が加速を促す共同声明を出し、Amazon、Apple、Cloudflare、Google、Microsoftなどが支持した。</li><li>政府とIT各社は、2029年までの採用を促している。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "報道によれば、IBMは12月7日にロードマップを公表し、移行イベントを12月9日から始めると発表しました。",
+     "body": "<ul><li>対象方式：ML-KEM（鍵確立）とML-DSA（署名）。2024年にNISTが標準化した。</li><li>DigiCertの7月の調査（1,101組織）：87%がPQCを計画・試験・導入中。ただし、大半の証明書にPQCまたはハイブリッドを展開済みなのは7%。</li><li>12月5〜6日の週末、OpenAIとAnthropicは先進モデルの暗号関連の能力を加速する方針で、目標は2027年上半期と報じられた。</li><li>当方で確認できたのは上記の報道まで。ロードマップの詳細（各段階の年次）は未確認のため記載しない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：差し迫った脅威ではないと各社が述べる一方で、日程は前倒しになっています。まず自社の暗号の使用箇所を洗い出すことが、どの方式でも共通の第一歩です。",
+   "sources": [
+    {
+     "name": "The Next Platform：IBM Releases PQC Roadmap Amid AI Quantum Encryption Maelstrom",
+     "url": "https://nextplatform.com/compute/2026/12/07/ibm-releases-pqc-roadmap-amid-ai-quantum-encryption-maelstrom/5315108"
+    }
+   ]
+  },
+  {
+   "id": "mitel-micollab-eight-exploited",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月18日",
+   "title": "Mitel MiCollabとMiVoice Business SVIの8件の欠陥が悪用中。ウェブシェルの設置も確認",
+   "levels": {
+    "hs": {
+     "lead": "会社の電話や会議のシステムの欠陥が、実際に攻撃に使われています。",
+     "body": "<p>MiCollabは、電話やWeb会議をまとめて扱うシステムです。欠陥を使って、<strong>外から命令を実行</strong>される攻撃が確認されました。</p><p>更新に加え、不審なファイルが置かれていないかの確認が勧められています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Mitelは、8件の欠陥が悪用されていると確認しました。助言番号はMISA-2026-0015です。",
+     "body": "<ul><li>認証なしで使えるものを含み、コマンド注入やハードコードされた認証情報などが対象。</li><li>Lupovisは、攻撃者がドメインの認証情報を集め、会議のスライド用フォルダにウェブシェルを置いたと報告。</li><li>NuPoint（NPM）のコマンド注入は修正済みだが、Mitelは悪用を確認していないと説明。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "修正版：MiCollab 10.3 HF1（10.3.0.105）以降、MiVB SVI R2.1.0.9-6以降。",
+     "body": "<ul><li>悪用が確認された8件：CVE-2026-146888（9.0）、146879（6.5）、146868（9.9）、146859（7.2）、146857（7.2）、155117（7.8）、155111（8.1）、155112（8.8）。</li><li>NPMの未認証RCE（CVE-2026-155119〜155121、CVSS 9.8〜10.0）は修正済みで、悪用は未確認。</li><li>点検先：/home/e-smith/awc/slides/ の想定外の .php、.sh、.log、.out。</li><li>記事は一部サービスの閉鎖を勧めるが、名称に誤記の可能性があるため、Mitelの助言で確認すること。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "The Hacker News：Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+    }
+   ]
+  },
+  {
+   "id": "servicenow-sandbox-escape",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月18日",
+   "title": "ServiceNow AIプラットフォームのサンドボックス回避（CVE-2026-138442、CVSS 9.3）。修正前に限定的な悪用",
+   "levels": {
+    "hs": {
+     "lead": "業務システムの安全装置をすり抜け、ログイン無しで命令を実行できる欠陥が見つかりました。",
+     "body": "<p>ServiceNowは、会社の業務を管理するクラウドのサービスです。ベンダーによれば、修正前に<strong>限定的な悪用</strong>がありました。クラウド版には修正が適用済みです。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "未認証の利用者が、スクリプトの隔離（サンドボックス）を回避して任意のコードを実行できます。",
+     "body": "<ul><li>ServiceNowは、影響を受けた顧客に直接通知したと説明。</li><li>同じリリースで、アクセス制御の欠陥（CVE-2026-133518、6.9）とXSS（CVE-2026-129922、8.7）も修正。</li><li>攻撃の開始時期、件数、成否は記事に無い。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "ホスト版は修正済み。自社運用の環境は、修正版へ更新が必要です。",
+     "body": "<ul><li>修正版：Zurich Patch 12a W48 ／ 13 W46以降、Australia Patch 5b W48 ／ 9、Brazil Patch 2 W46以降 など。</li><li>詳細：ServiceNowのKB3241765。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "The Hacker News：Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+     "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    }
+   ]
+  },
+  {
+   "id": "1password-breach-postmortem",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月18日",
+   "title": "1Passwordの侵害は偽の求人から始まった。暗号化された保管庫は盗まれていないと説明",
+   "levels": {
+    "hs": {
+     "lead": "パスワード管理サービスの会社が、社員への偽の求人をきっかけに侵入された経緯を説明しました。",
+     "body": "<p>ある開発者が、<strong>偽の採用担当者</strong>から渡された課題を、私用のパソコンで動かしました。そこに悪いプログラムが入っていました。</p><p>会社は、暗号化された保管庫は盗まれていないと説明しています。利用者に必要な操作は無いとのことです。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "11月14日の課題の実行から、社内のGitHubトークンが盗まれ、本番への不正なデプロイにつながりました。",
+     "body": "<ul><li>11月17日にトークンでリポジトリを複製。19日に未レビューのコミットをリリースタグにして、パイプラインが自動で配備した。</li><li>最初の不正版は13:46:49 UTCに公開され、24分後に巻き戻した。</li><li>盗まれたのは、米国環境の2つのテーブル（ユーザー情報とファイル参照）の一部。</li><li>顧客への通知は12月1日に完了。影響を受けた人数は非公表。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "1Passwordは、暗号化された保管庫とその鍵は取得されていないと結論づけました。",
+     "body": "<ul><li>トークンを失効させても、未保護ブランチのワークフローが書き換えられ、CIログ経由でGitHub Appの秘密鍵3つが漏れた。</li><li>改善策：社用端末への外部からの接続の遮断、承認済みの自動化だけがリリースタグを作成、PR承認の必須化、ジョブ単位の公開用認証情報。</li><li>CrowdStrikeが調査を検証中で、現時点で矛盾は無いとされる。</li><li>12月2日にテキサスで集団訴訟の提起。AIによる支援は、会社が「ありうるが未確認」とする。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：個別のリポジトリごとのタグ設定に頼る設計の弱さが、はっきり出た事例です。リリースの権限を一か所で管理するかどうかが、再発防止の要です。",
+   "sources": [
+    {
+     "name": "The Hacker News：1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+     "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+    }
+   ]
+  },
+  {
+   "id": "kev-pingam-dec17",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月17〜18日",
+   "title": "CISAがKEVにPing Identity PingAM（CVE-2026-133146）を追加。PingIDMの2件はKEVから削除",
+   "levels": {
+    "hs": {
+     "lead": "ログインを管理する製品の欠陥が、攻撃に使われているとして公的な一覧に加わりました。",
+     "body": "<p>PingAMは、社内外のログインを管理する製品です。特定の設定では、<strong>予約された名前と同じ利用者名を登録して</strong>、一時的に高い権限を得られます。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CISAは12月17日にKEVへ3件を追加しました。うち2件（BarracudaとDrupal）は前号で扱いました。",
+     "body": "<ul><li>PingAM（CVSS 9.5）：禁止する入力の一覧が不完全で、予約済みIDと同名のユーザーを登録できる。</li><li>影響は、最上位レルムで自己登録を公開している、初期設定のままの自社運用環境。</li><li>連邦機関の修正期限は12月20日。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CVE-2026-133146。PingIDMの一部構成も影響を受けます。",
+     "body": "<ul><li>CISAは、PingIDMのCVE-2026-80325と80326（CVSS 9.3）を、悪用の証拠が不十分としてKEVから削除した。</li><li>Barracuda ESG（CVE-2026-151754）について、Censysは公開中の約3,440台を確認（米国は約980台）。脆弱な台数は不明。</li><li>12月16日には、Next.jsやZyxel、Veeamなど18件が追加された。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "The Hacker News：CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+     "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+    }
+   ]
+  }
+ ]
+}
