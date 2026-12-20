@@ -1,0 +1,154 @@
+{
+ "date": "2026-12-20",
+ "title": "2026年12月20日号",
+ "summary": "AnthropicによるClaudeの暗号解読向け利用の禁止と、IPA・国家サイバー統括室の年末年始対策を取り上げます。VMwareの13件の修正と、LinuxカーネルTCPの欠陥の新たな起こし方も整理します。",
+ "articles": [
+  {
+   "id": "anthropic-cryptanalysis-safeguards",
+   "tag": "解説",
+   "hot": true,
+   "date": "2026年12月8〜9日",
+   "title": "Anthropicが利用方針を更新。広く使われる暗号（耐量子暗号を含む）を破る新手法の開発にClaudeを使うことを禁止",
+   "levels": {
+    "hs": {
+     "lead": "AIが暗号の弱点を探す力を持ち始めたことを受け、AI会社が「暗号を破る研究には使わせない」と決めました。",
+     "body": "<p>暗号は、ネットの買い物やメッセージを守る<strong>カギ</strong>のような仕組みです。Anthropicは、自社のAI「Claude」を、このカギを破る新しい方法づくりに使うことを禁止しました。</p><p>いっぽう、アプリに暗号を取り入れる、プログラムの暗号まわりのミスを直す、といった守る側の使い方は引き続き認められます。</p>",
+     "fig": [
+      "AIの使い方に線を引く：守る側はOK、破る新手法はNG",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "Anthropicは12月8日、暗号解読に関する安全策を拡充し、利用方針（Usage Policy）を更新しました。",
+     "body": "<ul><li>禁止：広く使われる暗号、またはその安全性の土台になる数学問題を解く新規・改良手法の開発。標準アルゴリズム、耐量子の後継方式、通信プロトコル設計への攻撃研究が対象。</li><li>許可：アプリへの暗号の追加、非暗号の量子アルゴリズム開発、暗号コードのバグ発見、古い暗号スイートや弱い乱数シードの修正、ベストプラクティスへの更新。</li><li>副作用：新しい暗号の設計や、数論・計算量理論など近い分野の研究が止まる場合がある。誤検知は <code>/feedback</code> で報告できる。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "安全策は Claude Opus 5.5、Fable 5.2、Mythos 5.2 で有効で、Cyber Verification Program の利用者を含む全顧客に適用されます。",
+     "body": "<ul><li>該当する依頼は「cryptanalysis」カテゴリとして扱われる。</li><li>Anthropicは、Opusのセッションの0.006%未満に影響すると見込む。</li><li>背景：12月5日にOpenAIとAnthropicが、未公開モデルの試験中にインターネットの暗号の弱点を見つけたと確認。NISTのPQC標準は影響を受けないとされ、差し迫った脅威ではないと説明されている。詳細な手法や時期は公表されていない。</li><li>関連する期限：Chrome／Edgeは2027年3月15日からECDSA P-256のCA鍵を信頼しない予定（既報）。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：AI企業が自ら利用に線を引き始めた点は、暗号の入れ替えを「計画」から「期限つきの実務」に変える流れと重なります。ただし禁止は一社の運用で、他のモデルや手法を止めるものではありません。組織側は、暗号の使用箇所の棚卸しを進めるのが現実的です。",
+   "sources": [
+    {
+     "name": "Claude changelog：Cyber safeguards for cryptanalysis",
+     "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    {
+     "name": "The Hacker News：Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
+     "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+    }
+   ]
+  },
+  {
+   "id": "ipa-nco-year-end-2026",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月17日",
+   "title": "IPAと国家サイバー統括室が年末年始のセキュリティ対策を公表。外部公開システムの点検と緊急連絡体制の確認を要請",
+   "levels": {
+    "hs": {
+     "lead": "長い休みの間は会社のIT担当者が不在になりがちなので、事前の備えを呼びかけています。",
+     "body": "<p>お正月などの長い休みは、攻撃を見つけても対応が遅れやすい時期です。国は、会社や団体に<strong>休みに入る前の点検</strong>を勧めています。</p><p>使っていない機器の電源を切る、連絡先を最新にする、といった基本的なことが中心です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "内閣官房 国家サイバー統括室とIPAセキュリティセンターが、連名で2026年度の年末年始向けの対策を示しました。",
+     "body": "<ul><li>休暇前：機器の接続ルール確認、外部公開システムの点検（必要なら一時停止）、委託先を含む緊急連絡体制の確認。</li><li>脆弱性対応：エスカレーションリストの整備、緊急パッチ適用やシステム停止の承認者と手順の決定、外部公開機器のIT資産棚卸し。</li><li>背景：国内で不正アクセスによる個人情報の漏えいが相次ぎ、攻撃者はAIで公開ウェブサイトを広く調べて脆弱性を突いたとみられる。公表から攻撃までの期間も短くなっている。</li><li>相談窓口は2026年12月29日〜2027年1月3日が休止。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "重点は、外部公開アプリの精査、外部サービスと不審アカウントの洗い出し、保有データの最小化です。",
+     "body": "<ul><li>点検：公開アプリのログと未適用パッチの確認、外部サービスの洗い出し、不審アカウントの確認。</li><li>対策：公開範囲、認証機能、アカウント権限、ログ取得内容の見直し。データの削減、保管場所の再検討、暗号化。</li><li>個人情報：個人情報保護委員会（2026年10月7日）の注意喚起に沿い、不要な個人データは消去。</li><li>関連文書：IPA注意喚起（2026年10月9日）、国家サイバー統括室（2026年11月5日）、CISA「Defending Against Malicious Use of Agentic Offensive Frameworks」（2026年11月30日）。</li><li>不審な兆候は届出窓口へ。様式は問われず、検知名、不審ファイル、メール、機器ログが対象。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：今号の他の記事（VMware、Linuxカーネル）のように修正が出ている欠陥は、休暇に入る前に適用の要否を判断しておくと、休み中の判断を減らせます。",
+   "sources": [
+    {
+     "name": "IPA：2026年度 年末年始のセキュリティ対策について",
+     "url": "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html"
+    }
+   ]
+  },
+  {
+   "id": "vmware-vmsa-2026-0012",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月18日",
+   "title": "Broadcomが13件のVMware脆弱性を修正。仮想マシンから抜け出して実行できる欠陥3件がCritical",
+   "levels": {
+    "hs": {
+     "lead": "1台のパソコンの中に複数の仮想パソコンを作るソフトの欠陥が直されました。",
+     "body": "<p>仮想マシンは、パソコンの中の「仮の部屋」です。欠陥を使うと、部屋の壁を抜けて、<strong>外側の本体を操作</strong>できるおそれがあります。</p><p>悪用は、確認された限りでは報告されていません。更新が勧められています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Broadcomは、ESX、vCenter、Workstation、Fusion、Remote Consoleの13件の脆弱性を修正しました。",
+     "body": "<ul><li>Critical（CVSS 9.3）3件：SVGA仮想グラフィックス（CVE-2026-149556）、9PFS共有フォルダ（149557）、VMXNET3仮想NIC（149558）。VMからホストへの脱出につながる。</li><li>いずれも、VM内のローカル管理者権限が前提。9PFSは初期設定で無効。</li><li>vCenterにはバックアップのSMB処理にコマンド注入（CVE-2026-149565、8.8）がある。</li><li>悪用の報告は記事に記載がない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "助言番号はVMSA-2026-0012です。12月18日に改訂されています。",
+     "body": "<ul><li>修正版：ESXi 9.0.2.0200、ESXi80U3m、vCenter 9.0.2.0400／8.0 U3n、Workstation／Fusion 26H2、Remote Console 13.1.2、VCF 5.x系ESXは5.2.5。</li><li>CVE-2026-149568（8.8）は、細工したリンクを開くとコード実行。当初9.3と報じられたが8.8に訂正され、Criticalは3件。</li><li>緩和策：3D機能の無効化（CVE-2026-149556、VMの再起動が必要）、9PFSの無効維持、書き込み可能な共有フォルダの制限、vCenterのバックアップリポジトリへの書き込み権限の制限。</li><li>版ごとの対応は記事の記載が一部欠けているため、Broadcomの助言で確認すること。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "The Hacker News：Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+     "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
+    },
+    {
+     "name": "Broadcom：セキュリティ助言",
+     "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    },
+    {
+     "name": "Broadcom：VMSA-2026-0012 FAQ",
+     "url": "https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0012/README.md"
+    }
+   ]
+  },
+  {
+   "id": "linux-tcp-uaf-cve-2026-98432",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月18〜19日",
+   "title": "Project ZeroがLinuxカーネルTCPの欠陥を、Multipath TCPなしで起こせることを実験で示す。悪用の報告は無し",
+   "levels": {
+    "hs": {
+     "lead": "OSの中心部にある欠陥について、これまで知られていなかった起こし方が見つかりました。",
+     "body": "<p>Linuxの通信の部分に、<strong>メモリの使い方を誤る</strong>欠陥があります。修正は10月から出ています。</p><p>今回は研究者が実験室で別の引き金を示したもので、実際の攻撃は報告されていません。更新して再起動することが大切です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CVE-2026-98432は、IPv4のTCP接続設定の競合によるuse-after-freeで、カーネル開発側の評価はCVSS 9.8です。",
+     "body": "<ul><li>原因：接続要求のIPオプションが、コピーされずに新しいソケットへ渡される。再送のタイミングが悪いと、あるコアが、別のコアが解放した領域を読む。</li><li>これまでの主な経路はMultipath TCP（MPTCP）。GoogleのJann Hornは、MPTCPなしでも、断片化したパケットで起こせることを示した。</li><li>実験条件：KASAN有効、競合の時間を延ばす200msの遅延を入れた実験環境。コード実行は示されていない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "4.4以降に存在し、修正は5.10.272、5.15.223、6.1.190、6.6.159、6.12.113、6.18.56、7.2.10、メインラインは7.3です。",
+     "body": "<ul><li>新しい経路：Broadcom NICで受信キューが2つの構成では、RSSがアドレスのみで振り分けるため、ポート情報を持たない断片が別コアに届く。SSH接続の後、重複する接続要求を断片化して送り、2コアが同じ接続を同時に処理させた。</li><li>ディストリ：Ubuntu 22.04は5.15.0-203.213、24.04は6.8.0-149.149、Debian 12は6.1.190-1、13は6.12.113-1。RHELはRHSB-2026-016。</li><li>対処：修正カーネルを入れて再起動。MPTCPの無効化だけでは不十分。再起動できない間の暫定策として、Red HatはIPオプション付きIPv4 TCPパケットを破棄するnftablesルールを示すが、完全ではなく、正当な通信を止める可能性がある。</li><li>未確定：改変のないカーネルで実際の通信でどの程度起こるか、コード実行に使えるか。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：公開済みの修正がある欠陥でも、「再起動して初めて有効」という点が見落とされがちです。年末年始の前に、適用の予定を決めておくと安全です。",
+   "sources": [
+    {
+     "name": "The Hacker News：Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+     "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    },
+    {
+     "name": "Project Zero：Linux IP concurrency",
+     "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html"
+    },
+    {
+     "name": "Red Hat：RHSB-2026-016",
+     "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-016"
+    }
+   ]
+  }
+ ]
+}
