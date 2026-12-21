@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-21",
+ "title": "2026年12月21日号",
+ "summary": "暗号資産業界83組織の耐量子移行に向けた共同書簡を取り上げます。Apache HTTP Server 2.4.72の修正と、Acronisバックアッププラグインの悪用も整理します。",
+ "articles": [
+  {
+   "id": "blockchain-assoc-83-pq-letter",
+   "tag": "金融",
+   "hot": true,
+   "date": "2026年12月9日",
+   "title": "暗号資産業界の83組織が共同書簡。耐量子暗号への移行計画を各社が公表すると表明、ただし期限は無し",
+   "levels": {
+    "hs": {
+     "lead": "お金を扱う会社が「量子コンピューターに負けない守り方を、いつどうするか公開する」と約束しました。",
+     "body": "<p>暗号資産の世界では、持ち主だけが開けられる<strong>カギ</strong>の仕組みでお金を守っています。将来、このカギが破られるおそれがあるため、業界団体のもとに83の組織が集まり、「新しいカギへの切り替え計画を公開する」と約束しました。</p><p>ただし、いつまでに公開するか、いつまでに切り替えるかは決まっていません。約束の第一歩、という段階です。</p>",
+     "fig": [
+      "約束はしたが、期限はまだ空白",
+      "flow"
+     ]
+    },
+    "it": {
+     "lead": "米国のBlockchain Associationが年次の政策サミットで、署名組織が耐量子（PQC）対応の計画を公表する共同書簡を示しました。",
+     "body": "<ul><li>署名は83組織。Coinbase、PayPal、Ripple、OKX、Grayscale、Fireblocks などが含まれる。</li><li>内容：製品・サービス・ネットワーク全体の量子耐性に関する計画の公表、オープンな研究への支援、該当する分野でのNISTのPQC標準の活用。</li><li>計画の公表期限や移行期限は書簡に示されていない。</li><li>書簡は、ONCD・NSA・CISAによるAIの進展と暗号の安全性に関する共同声明の後に出た。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "書簡は公表の約束にとどまり、方式（署名アルゴリズム）も期限も指定しません。",
+     "body": "<ul><li>報道によれば、署名数の数え方は「83組織」「協会を除く83」で媒体により差がある。</li><li>別に、22の暗号資産企業・プロジェクトによる別の共同声明があり、83組織の書簡とは別物。</li><li>実際の移行（署名方式の置き換えなど）の時期と方法は、各組織の計画の公表を待つ必要がある。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：期限の無い約束は、最初の合意づくりとしては意味がありますが、実際の移行の速さは各社が出す計画で測ることになります。公表される計画に日付と方式が入るかが注目点です。",
+   "sources": [
+    {
+     "name": "Decrypt：Coinbase, Ripple and a16z among 83 crypto firms pledging post-quantum roadmaps",
+     "url": "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps"
+    },
+    {
+     "name": "Unchained：Crypto industry letter commits 83 groups to publish post-quantum plans",
+     "url": "https://unchainedcrypto.com/crypto-industry-letter-commits-83-groups-including-paypal-to-publish-post-quantum-plans/"
+    }
+   ]
+  },
+  {
+   "id": "apache-httpd-2-4-72-mod-http2",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月9日",
+   "title": "Apache HTTP Server 2.4.72 を公開。mod_http2 のCritical欠陥（CVE-2026-137827）など14件を修正、悪用の報告は無し",
+   "levels": {
+    "hs": {
+     "lead": "ウェブサイトを動かす定番のソフトに、重い欠陥が見つかり、直した版が出ました。",
+     "body": "<p>世界中のサイトで使われているソフト「Apache」に、<strong>特定の設定のときだけ</strong>乗っ取られるおそれのある欠陥が見つかりました。初期設定では起きにくいものですが、該当する設定の管理者は更新が必要です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "ApacheのHTTP/2モジュールで、同時リクエストにより共有メモリが壊れる欠陥が修正されました。",
+     "body": "<ul><li>条件：HTTP/2が有効で、かつクライアントIPの逆引きDNSを行う設定（<code>Require host</code> や <code>HostnameLookups On</code> など）。</li><li>影響：子プロセスのクラッシュ、場合によってリモートコード実行。</li><li>対策：2.4.72へ更新。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CVE-2026-137827（Critical）とCVE-2026-130807（Important）は、いずれも2.4.17〜2.4.71が対象で、2.4.72（2026-12-09公開）で修正されました。",
+     "body": "<ul><li>CVE-2026-137827：mod_http2の同期処理の欠落によるヒープ破壊。報告は11月24日、報告者は striga.ai の Bartlomiej Dmitruk 氏。</li><li>CVE-2026-130807：mod_sslの解放後使用。HTTP/2接続でリクエスト処理中にTLSプロトコルエラーを送ると誘発される。逆引きDNSには依存しない。</li><li>単体のmod_http2はGitHubの全リリースが対象とされる。</li><li>Apacheの公開ページにCVSS値の記載は無い。公開されたエクスプロイトや攻撃の報告は確認できていない（Hacker News報道時点）。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：HTTP/2を有効にしていても、逆引きDNSを使う設定でなければ前者の影響は限定的です。ただし同じ版で他の修正も入っているため、設定の確認とあわせて更新するのが無難です。",
+   "sources": [
+    {
+     "name": "Apache HTTP Server 2.4 vulnerabilities",
+     "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+     "name": "The Hacker News：Apache Patches Critical HTTP/2 Flaw",
+     "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html"
+    }
+   ]
+  },
+  {
+   "id": "kev-acronis-mitel-dec18",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月16〜18日",
+   "title": "AcronisのcPanel/WHM向けバックアップ用プラグインの2件が悪用中。CISAが12月18日にKEVへ追加",
+   "levels": {
+    "hs": {
+     "lead": "データを守るためのバックアップ用ソフトの欠陥が、実際の攻撃に使われています。",
+     "body": "<p>万一に備えてデータを保存する「バックアップ」の部品に欠陥があり、<strong>限られた相手への攻撃</strong>で悪用されていると、開発元が知らせました。使っている人は、更新と設定の確認が必要です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CISAは12月18日、Mitel製品などと並んでAcronis Backupの2件をKEV（悪用が確認された脆弱性の一覧）に加えました。",
+     "body": "<ul><li>CVE-2026-152070：Acronis Backup、不適切な認可。</li><li>CVE-2026-152079：Acronis Backup、OSコマンドインジェクション。</li><li>Acronisは、cPanel &amp; WHM向けプラグインへの限定的・標的型の攻撃で悪用を確認したと説明。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CISAの12月18日の追加10件のうち、Acronisは2件、残り8件はMitel MiCollab／MiVoiceです。",
+     "body": "<ul><li>Acronisの勧告は、修正した脆弱性6件（高1・中5と報じられる）を扱う。悪用が確認された2件がどれに当たるかは、報道間で説明が分かれる。</li><li>更新後は、保護プランの意図しない変更や、バックアップオプション内の不明な実行前／後コマンドを確認する。侵害が疑われる場合は、ローカルのAPIクライアントを削除して新規登録する。</li><li>ビルド番号やCVSSの記載は媒体で食い違うため、Acronisの勧告で確認すること。CISAの該当ページに期限の記載は無い。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：バックアップ製品は管理者権限に近い位置にあり、侵入後の足がかりにされやすい部品です。更新に加えて、設定の改ざん確認までセットで行うのが安全です。",
+   "sources": [
+    {
+     "name": "CISA：Adds 10 Known Exploited Vulnerabilities to Catalog (2026-12-18)",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "Help Net Security：Two more Acronis Backup plugin vulnerabilities exploited",
+     "url": "https://helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited"
+    }
+   ]
+  }
+ ]
+}
