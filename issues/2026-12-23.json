@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-23",
+ "title": "2026年12月23日号",
+ "summary": "IBMが2029年を目標とする3段階の耐量子移行計画を公開しました。年末年始に向けたIPAと国家サイバー統括室の呼びかけと、KEVに追加されたvCenter・ONLYOFFICEも整理します。",
+ "articles": [
+  {
+   "id": "ibm-pqc-three-waves",
+   "tag": "解説",
+   "hot": true,
+   "date": "2026年12月2日",
+   "title": "IBM、2029年までの耐量子移行を3段階で進める計画を公開。通信、保存データ、認証の順",
+   "levels": {
+    "hs": {
+     "lead": "大手IT企業が、量子コンピューターに負けない守りへの切り替えを3つの段階に分けて進めると発表しました。",
+     "body": "<p>まず「送っている途中の情報」、次に「しまってある情報」、最後に「本人確認のしくみ」の順に新しい守り方へ換えていきます。引っ越しで、まず運ぶ荷物を守り、次に倉庫、最後に家の鍵を換えるようなものです。</p>",
+     "fig": [
+      "IBMの3段階：通信 → 保存 → 認証",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "IBMは、全社の耐量子化を2029年までに終える計画を、3つのウェーブに分けて示しました。",
+     "body": "<ul><li>ウェーブ1（2027年）：通信中のデータ。TLS、IPsec、SSHに耐量子の鍵交換を入れ、「今盗んで後で解読」への備えとする。</li><li>ウェーブ2（2028年まで）：保存データ。AES-256などの共通鍵暗号と鍵の保護。</li><li>ウェーブ3（2028〜2029年）：信頼と本人確認。耐量子の認証、PKI、デジタル署名。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "計画は、米NSAのCNSA 2.0の廃止期限（2030〜2031年）より前の2029年を達成目標に置いています。",
+     "body": "<ul><li>製品面では、IBM z17、LinuxONE 5、Power11（耐量子のセキュアブート）、Crypto Express 8S／4770 HSM、RHEL／OpenShiftが対応済みとして挙げられている。</li><li>ウェーブ2の対象にはFlashCore ModulesとLTO-10テープが含まれる。</li><li>出典の1つ目は第三者の解説記事で、IBM自身の発表文書は今回確認できていない。日付は記事の公開日（12月2日）。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：署名・認証を最後に置く順序は、Cloudflareが2027年に証明書側まで前倒しした動き（12月22日号）と対照的です。事業者ごとに優先順位が分かれていることが分かります。",
+   "sources": [
+    {
+     "name": "Quantum Computing Report：IBM details three-wave post-quantum cryptography migration roadmap targeting 2029",
+     "url": "https://quantumcomputingreport.com/ibm-details-three-wave-post-quantum-cryptography-migration-roadmap-targeting-2029-enterprise-resilience/"
+    },
+    {
+     "name": "The Next Platform：IBM Releases PQC Roadmap Amid AI Quantum Encryption Maelstrom",
+     "url": "https://nextplatform.com/compute/2026/12/07/ibm-releases-pqc-roadmap-amid-ai-quantum-encryption-maelstrom/5315108"
+    }
+   ]
+  },
+  {
+   "id": "ipa-nenmatsu-2026",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月17日",
+   "title": "国家サイバー統括室とIPAが年末年始の対策を公表。休暇前の資産棚卸しと緊急連絡体制の確認を要請",
+   "levels": {
+    "hs": {
+     "lead": "長いお休みの前に、会社や組織が「守りの点検」をするよう国が呼びかけました。",
+     "body": "<p>お休み中は人が少なく、問題への対応が遅れがちです。使っていない機器の電源を切る、困ったときの連絡先を確認する、といった準備を求めています。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "内閣官房 国家サイバー統括室とIPAが連名で、2026年度の年末年始のセキュリティ対策を公開しました。",
+     "body": "<ul><li>休暇前：機器接続ルールの確認、外部公開システムの確認（間に合わなければ一時停止も選択肢）、緊急連絡体制の確認。</li><li>脆弱性対応：IT資産の棚卸し（製品名、バージョン、パッチ状況、サポート終了製品）、緊急パッチ適用や停止の承認者と手順の明確化。</li><li>不正アクセス事案を受けた点検：外部公開アプリ、利用中の外部サービス、保有データの必要最小限化。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "背景として、今夏以降の不正アクセスによる情報漏えいと、公表から攻撃までの期間の短縮をあげています。",
+     "body": "<ul><li>AIが調査や侵入経路の探索に使われ、単体では低リスクとされた複数の問題が組み合わされた可能性も指摘されている。</li><li>関連文書：IPA（10月9日）、国家サイバー統括室（11月5日）、個人情報保護委員会の注意喚起（10月7日）。</li><li>IPAの相談窓口は2026年12月29日〜2027年1月3日は対応休止。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：「パッチを当てる」より前に「何がどこにあるか」を把握することが最初の課題として据えられています。休暇前に間に合う作業は資産の棚卸しと連絡網の確認だと考えられます。",
+   "sources": [
+    {
+     "name": "IPA：2026年度 年末年始におけるセキュリティ対策について",
+     "url": "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html"
+    }
+   ]
+  },
+  {
+   "id": "kev-vcenter-onlyoffice-dec15",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月15日",
+   "title": "CISAがKEVにVMware vCenter ServerとONLYOFFICE Workspaceの2件を追加",
+   "levels": {
+    "hs": {
+     "lead": "実際の攻撃で使われていると確認された欠陥の一覧に、仮想環境の管理ソフトなど2件が加わりました。",
+     "body": "<p>どちらも、使っている組織は更新の有無を確かめる必要があります。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "CISAは12月15日、悪用が確認された2件をKEVに追加しました。",
+     "body": "<ul><li>CVE-2026-123903：Broadcom VMware vCenter Server。不適切な認証。</li><li>CVE-2026-142119：ONLYOFFICE Workspace。データの真正性の検証が不十分。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CISAの告知で確認できたのは製品名と欠陥の種類までで、攻撃の手口や対象バージョンは見ていません。",
+     "body": "<ul><li>対象バージョンと修正版は各ベンダーのアドバイザリで確認する必要がある。</li><li>vCenterは仮想基盤全体の管理を担うため、管理画面をインターネットから到達できないようにしておくことが基本。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "CISA：CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4367536"
+    }
+   ]
+  }
+ ]
+}
