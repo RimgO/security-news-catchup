@@ -1,0 +1,142 @@
+{
+ "date": "2026-12-24",
+ "title": "2026年12月24日号",
+ "summary": "Microsoftが耐量子移行の目標を2027年末に前倒しし、XRP Ledgerも2027年中の耐量子署名への移行を目指すと発表しました。AppleのiOS 27.3.1と、IPAの年末年始の窓口休止もまとめます。",
+ "articles": [
+  {
+   "id": "microsoft-pqc-end-2027",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月18日",
+   "title": "マイクロソフト、重要製品・サービスの耐量子移行目標を2029年から2027年末へ前倒し",
+   "levels": {
+    "hs": {
+     "lead": "大手ソフト会社が、量子コンピューター対策の完了目標を2年早めました。",
+     "body": "<p>パソコンの基本ソフトやクラウドの「暗号の鍵」を、新しい守り方に換える期限を、2029年から2027年の終わりに変えました。引っ越しの予定日を2年早めたようなものです。</p>",
+     "fig": [
+      "Microsoftの目標：2029年 → 2027年末",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "Microsoftは12月18日、重要な製品とサービスの耐量子移行の目標を2027年末に前倒しすると公表しました。",
+     "body": "<ul><li>6月時点の目標は2029年だった。</li><li>基盤はSymCrypt（Windows、Azure Linux、.NETで使う暗号ライブラリ）。</li><li>Linux Foundation傘下のPQCAに加わり、暗号を入れ替えやすくするクリプトアジリティの標準化を進める。</li><li>ソースコード内の暗号利用を洗い出すMDASHの機能も発表された。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "目標の文言は「accelerating our target to end of 2027」で、対象は重要な製品・サービスです。",
+     "body": "<ul><li>2027年初めに、Microsoft Security Exposure ManagementとMicrosoft Perceptionに耐量子対応の準備状況を確認する機能（PQC Readiness Initiatives）を追加予定。</li><li>移行計画とロードマップの更新は2027年1月下旬に公表予定。</li><li>ブログはFrodoKEM（ISO標準化された格子ベースの方式）にも触れている。</li><li>Windows 11 24H2以降、Windows Server 2025などの対応状況は二次報道による。公式ブログ本文で確認できたのは目標と今後の予定まで。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：12月22日号のCloudflare、23日号のIBMに続き、大手が相次いで目標を前倒ししています。公表の根拠は各社で異なるため、期限だけを横並びで比べないほうが安全です。",
+   "sources": [
+    {
+     "name": "Microsoft Security Blog：Accelerating the transition to stronger cryptography",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+    },
+    {
+     "name": "風傳媒（日本語）：マイクロソフト、耐量子暗号への移行を2年前倒し",
+     "url": "https://japan.storm.mg/articles/1193378"
+    }
+   ]
+  },
+  {
+   "id": "xrpl-pq-2027",
+   "tag": "研究",
+   "hot": false,
+   "date": "2026年12月24日",
+   "title": "XRP Ledger、耐量子署名への移行目標を2028年から2027年へ。ML-DSAなど4方式を試験網で検証",
+   "levels": {
+    "hs": {
+     "lead": "暗号資産のしくみの1つが、量子コンピューター対策を1年早めて進めると発表しました。",
+     "body": "<p>持ち主が今すぐ何かをする必要はない、と運営側は説明しています。署名（本人のしるし）の作り方を、新しい方式にゆっくり換えていく計画です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "XRPL財団などは、耐量子署名の移行を2027年中に進める方針を示しました。",
+     "body": "<ul><li>2027年3月末までに、耐量子署名の仕様をバリデーターの投票にかける。</li><li>2027年1月に、より詳しい技術ロードマップを公開予定。</li><li>これまでの目標は2028年だった。</li><li>保有者は今すぐ行う手続きはないとされている。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "試験網AlphaNetで耐量子署名4方式を検証しており、NIST承認のML-DSAが含まれます。",
+     "body": "<ul><li>Project Elevenと連携し、楕円曲線署名と耐量子署名を組み合わせたハイブリッド署名の試作も行っている。</li><li>XRPLが現在対応する署名はsecp256k1とEd25519。</li><li>アドレスを変えずに署名鍵を差し替える既存の仕組み（鍵の再割り当て、マルチ署名）は任意の予防策であり、耐量子署名の代わりにはならないとされる。</li><li>休眠口座や鍵を紛失した口座の扱いと、鍵導出の移行ツールは今後の課題。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：「提案を投票にかける」ことと「メインネット全体の移行が終わる」ことは別です。3月末はあくまで最初の節目として読むのが妥当です。",
+   "sources": [
+    {
+     "name": "XRPL.org：Accelerating post-quantum readiness on the XRP Ledger",
+     "url": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl"
+    },
+    {
+     "name": "CRYPTO TIMES：XRP Ledger、耐量子署名への移行を2027年に前倒し",
+     "url": "https://crypto-times.jp/news-xrpl-post-quantum-2027-1224/"
+    }
+   ]
+  },
+  {
+   "id": "apple-ios-27-3-1-mobilebackup",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月21日",
+   "title": "AppleがiOS 27.3.1を公開。標的型攻撃で悪用された可能性のあるMobileBackupの欠陥を修正",
+   "levels": {
+    "hs": {
+     "lead": "iPhoneの更新で、特定の人を狙った高度な攻撃に使われたかもしれない欠陥が直りました。",
+     "body": "<p>ふつうの利用者が広く狙われているわけではありませんが、更新が出たら早めに入れるのが基本です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "Appleは12月21日にiOS 27.3.1とiPadOS 27.3.1を公開しました。",
+     "body": "<ul><li>CVE-2026-145459：バックアップ処理（MobileBackup）で、細工されたSQLiteデータベースを処理すると任意のコードが実行され得る。</li><li>修正は、バックアップ中にSQLiteデータベースを処理するフォルダーを制限する形。</li><li>対象はiPhone 11以降と、対応するiPad。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "Appleは、iOS 27.3より前の版で「極めて高度な、特定個人を狙った攻撃」で悪用された可能性があるとの報告を把握していると記しています。",
+     "body": "<ul><li>報告者はOpenAIのMaddie Stone氏とトロント大学Citizen LabのBill Marczak氏。</li><li>同じ更新に、BoringSSLの証明書検証の不備（CVE-2026-114015、特権的なネットワーク位置の攻撃者が通信を傍受し得る）と、WebKitのPrivate Relay使用時にIPアドレスが分かる問題（CVE-2026-145443）も含まれる。この2件に悪用の記載はない。</li><li>iOS 27に更新できない旧機種向けの修正の有無は、Appleの該当ページでは確認できていない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "Apple：About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+     "url": "https://support.apple.com/en-ae/150281"
+    }
+   ]
+  },
+  {
+   "id": "ipa-year-end-desk-closure",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月17日",
+   "title": "IPAの相談窓口は12月29日から1月3日まで休止。年末年始の対策は「資産の棚卸し」と「連絡体制」が要点",
+   "levels": {
+    "hs": {
+     "lead": "お休みの間は、相談できる国の窓口も閉まります。",
+     "body": "<p>困ったときの連絡先を、休みに入る前に確かめておきましょう。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "IPAのサイバーセキュリティ相談窓口と不正アクセス特別相談窓口は、2026年12月29日〜2027年1月3日が休止です。",
+     "body": "<ul><li>委託先やベンダーを含む緊急連絡体制と担当者の連絡先を確認する。</li><li>外部公開システムは、対策の要否を早めに判断し、不要な機器の停止も選択肢にする。</li><li>IT資産（製品名、バージョン、パッチ状況、サポート終了製品）を棚卸しする。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "背景として、AIによる広範な調査で公開Webサイトから侵入された可能性と、悪用までの期間の短縮が挙げられています。",
+     "body": "<ul><li>休暇中に緊急の脆弱性が出た場合の情報収集方法と判断手順を、あらかじめ決めておく。</li><li>外部公開アプリ、外部サービス、アカウント、ログを点検し、認証強化と権限の見直しを行う。</li><li>不要な個人データは消去し、保管場所の見直しや暗号化も検討する。</li><li>12月23日号の内容を補う続報で、休止期間の日付は今回IPAのページで確認した。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "IPA：2026年度 年末年始のセキュリティ対策",
+     "url": "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html"
+    }
+   ]
+  }
+ ]
+}
