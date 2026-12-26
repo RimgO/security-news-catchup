@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-26",
+ "title": "2026年12月26日号",
+ "summary": "Metaが耐量子暗号への移行を2027年末までに完了すると発表しました。NISTは、量子に弱い暗号の廃止時期を前倒しする新しい日程を近く出す方針です。",
+ "articles": [
+  {
+   "id": "meta-pqc-end-2027",
+   "tag": "速報",
+   "hot": true,
+   "date": "2026年12月21日",
+   "title": "Meta、耐量子暗号への移行を2027年末までに完了へ。WhatsAppはエンドツーエンド暗号化にも展開を開始",
+   "levels": {
+    "hs": {
+     "lead": "Facebookなどを運営するMetaが、量子コンピューター時代にも安全な暗号への切り替えを2027年末までに終えると発表しました。",
+     "body": "<p>今の暗号を、将来の強い解読に耐える新しい暗号へ替える作業です。Metaは「いま暗号が破られている」わけではないと説明しています。先に鍵を替えておく、という備えです。</p><p>メッセージアプリWhatsAppでは、アプリとサーバーの間の通信がすでに新旧の暗号を重ねた方式で守られています。1対1のメッセージの中身を守る暗号にも、導入が始まりました。</p>",
+     "fig": [
+      "古い鍵と新しい鍵を重ねて使う",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "Metaは12月21日、公開鍵暗号を従来方式のみの状態からポスト量子対応へ移す計画を前倒しし、重要なシステムから順に2027年末までに完了させると公表しました。",
+     "body": "<ul><li>鍵共有にML-KEM、署名にML-DSAを使い、従来方式と組み合わせる「ハイブリッド」を採用する。</li><li>暗号化だけでなく、署名と信頼の仕組みも並行して移す。ハイブリッド接続でも、証明書が従来方式だけなら弱点が残るため。</li><li>社内では、コード中のRSAや楕円曲線の新たな利用を毎日走査して見つけ、担当チームの移行作業にしている。</li><li>ハイブリッドがまだ使えない箇所では、一部をP-256からP-384へ移している。長期的な解決策とは位置づけていない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "Metaは、移行の根拠として、AI支援の暗号解析により標準アルゴリズムの安全余裕が小さくなったことを挙げつつ、現時点で暗号が破れるという意味ではないと明記しています。",
+     "body": "<ul><li>目標：計画済みの緩和策を2027年末までに完了。重要なシステムと製品が先。</li><li>方式：ML-KEM（鍵確立）とML-DSA（署名）によるレビュー済みのハイブリッド実装。</li><li>WhatsApp：アプリとサーバー間はトランスポート層でハイブリッド保護が既に有効。1対1メッセージのE2EEは、モバイルとウェブで展開が始まり、対象範囲の拡大は2027年上半期の見込み。</li><li>社内ツール：新規の内部非対称鍵はハイブリッドを既定にし、コーディングエージェント向けのPQCガイダンスも整備している。</li><li>Metaは、ONCD・NSA・CISAの共同声明（当該の問題は暗号に対する差し迫った広範な脅威ではない）を引用している。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：12月だけでマイクロソフト、Cloudflare、IBM、Metaが目標を2027年前後に前倒ししました。大手の目標が足並みをそろえたことで、取引先や調達の要件にも波及しやすくなりそうです。一方、署名と証明書の移行は暗号化より遅れがちで、Metaがそこを明示した点は注目に値します。",
+   "sources": [
+    {
+     "name": "Engineering at Meta：Accelerating Meta's Migration to Post-Quantum Cryptography（2026年12月21日）",
+     "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+    }
+   ]
+  },
+  {
+   "id": "nist-faster-deprecation-pending",
+   "tag": "解説",
+   "hot": false,
+   "date": "2026年12月3日",
+   "title": "NIST、量子に弱い暗号の廃止時期を見直し「より積極的な」新しい日程を近く公表へ。それまではNIST IR 8547の日付が有効",
+   "levels": {
+    "hs": {
+     "lead": "アメリカの標準を決める機関NISTが、古い暗号をやめる期限をもっと早める予定だと表明しました。",
+     "body": "<p>日付はまだ発表されていません。発表されるまでは、これまでの予定表が使われます。各社が「2027年末」など自主的に前倒ししているのは、この流れを見越した動きです。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "NISTは12月3日付の声明で、現行の耐量子暗号（PQC）標準への信頼は変わらないとしたうえで、各組織に移行の加速を求めました。",
+     "body": "<ul><li>求めた対応の1つ目：計画中のPQC移行を速める。リスクの高いシステムと重要システムを優先する。</li><li>2つ目：NISTと暗号コミュニティが、量子に弱い暗号がいつまで十分かを、AI解析ツールの進歩を踏まえて見直す。</li><li>NISTは「改訂された、より積極的な廃止時期」を近く出すとしているが、日付は示していない。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "声明はAnthropicが報告した研究とNSAの勧告を受けたもので、ML-KEMとML-DSAを含む現行PQC標準への信頼は維持するとしています。",
+     "body": "<ul><li>声明の中で、新しい廃止時期の公表時期や評価の完了時期は示されていない。</li><li>二次資料（Security Boulevardの転載記事）によれば、NIST IR 8547（2026年10月27日確定）は、RSA、楕円曲線、DHを2030年以降に非推奨、2035年以降に使用不可としている。この点は私たちがNIST IR 8547本文では確認していない。</li><li>新しい日程が出るまで、この日付が有効との整理も同じ二次資料による。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：「近く」とされた新日程の公表は、各社の移行計画を再び動かす可能性があります。2035年を前提に計画している場合は、前倒しの余地を見ておくのが無難です。",
+   "sources": [
+    {
+     "name": "NIST：NIST Statement on the Implications of Recent Research for Cryptographic Security",
+     "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+    },
+    {
+     "name": "Security Boulevard：NIST says a faster post-quantum timeline is coming（二次資料）",
+     "url": "https://securityboulevard.com/2026/12/nist-says-a-faster-post-quantum-timeline-is-coming-what-changed-in-december-2026/"
+    }
+   ]
+  },
+  {
+   "id": "jvn-jpki-android",
+   "tag": "国内",
+   "hot": false,
+   "date": "2026年12月25日",
+   "title": "Android版「JPKI利用者ソフト」に脆弱性（CVE-2026-157056）。想定外のサイトからアプリのブラウザ連携を使われるおそれ",
+   "levels": {
+    "hs": {
+     "lead": "マイナンバーカードの電子証明書を使うAndroidアプリに、悪い人のサイトから変な使われ方をされかねない欠陥が見つかりました。",
+     "body": "<p>Google Playで最新版に更新すれば対処できます。心当たりのある人は、アプリの更新を確認してください。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "JVN#42431444として、地方公共団体情報システム機構が提供するAndroidアプリ「JPKI利用者ソフト」の脆弱性が12月25日に公表されました。",
+     "body": "<ul><li>想定外のWebサイトからアプリのブラウザ連携機能が呼び出され、意図しないサイトへ遷移させられる可能性がある。</li><li>その結果、機微な情報を取得されるおそれがある。</li><li>対策は、Google Playで対応済みの最新版へ更新すること。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "対象はver2.4.0以前で、種類は入力リストによる制限が不十分（CWE-183）です。",
+     "body": "<ul><li>CVE-2026-157056。CVSS v4.0で7.1、v3.0で6.5。</li><li>想定される影響は機密性への影響（v3.0でC:H）で、ユーザーの操作が必要（UI:R）。</li><li>報告者はGMO Flatt Security株式会社のRyotaK氏。開発者へ直接報告され、調整後に公表された。</li><li>JVNに修正版の版数は明記されていない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "JVN：JVN#42431444 Androidアプリ「JPKI利用者ソフト」における入力リストによる制限が不十分な脆弱性",
+     "url": "https://jvn.jp/jp/JVN42431444/"
+    }
+   ]
+  },
+  {
+   "id": "jvn-sleipnir-fake-address-bar",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月25日",
+   "title": "iPhone/iPad版Sleipnir Mobileに偽のアドレスバーが表示される脆弱性（CVE-2026-158846）。フィッシングに悪用されるおそれ",
+   "levels": {
+    "hs": {
+     "lead": "ブラウザアプリSleipnirで、ウェブページが「本物のアドレス欄」に見せかけた偽物を出せる欠陥が見つかりました。",
+     "body": "<p>アドレス欄は、いま見ているサイトが本物か確かめる大事な手がかりです。偽物を見せられると、にせのサイトにだまされやすくなります。アプリを最新版にしてください。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "JVNVU#92356658として、Fenrirのブラウザ「Sleipnir Mobile for iPhone/iPad」の脆弱性が12月25日に公表されました。",
+     "body": "<ul><li>細工されたウェブページを開くと、偽のアドレスバーなどが表示され得る。</li><li>想定される被害は、フィッシングにあうこと。</li><li>対策は最新版への更新。開発元のお知らせではSleipnir Mobile 5.2が案内されている。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "対象は、Sleipnir Mobile 5.1.1以前と、Black Edition 4.16.1以前です。",
+     "body": "<ul><li>CVE-2026-158846。CWE-451（重要情報のUIでの誤表示）。</li><li>CVSS v4.0で5.1、v3.0で4.3。</li><li>Black Editionの修正版はJVNに明記がなく、開発元の情報の確認が必要。</li><li>報告者はMoch. Azril氏。開発者へ直接報告された。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "JVN：JVNVU#92356658 Sleipnir Mobile for iPhone / iPadのユーザーインターフェースにおいて偽のアドレスバーなどが表示される脆弱性",
+     "url": "https://jvn.jp/vu/JVNVU92356658/"
+    }
+   ]
+  }
+ ]
+}
