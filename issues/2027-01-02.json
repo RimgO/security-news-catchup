@@ -1,0 +1,111 @@
+{
+ "date": "2027-01-02",
+ "title": "2027年1月2日号",
+ "summary": "Chromeが3月15日にP-256のCA鍵を信頼しなくなる計画まで72日。SonicWall SMA1000の認証バイパスがKEVに入った件もお伝えします。",
+ "articles": [
+  {
+   "id": "chrome-p256-countdown",
+   "tag": "解説",
+   "hot": true,
+   "date": "2027年1月2日（3月15日まであと72日）",
+   "title": "Chrome、3月15日にP-256のCA鍵を信頼しなくなる計画。サイト運営者の確認事項を整理",
+   "levels": {
+    "hs": {
+     "lead": "ウェブサイトの「身分証」を発行する会社が使う鍵の種類が、3月15日から通用しなくなる予定です。",
+     "body": "<p>サイトの安全を保証する「身分証」は、発行する会社（認証局）の印で信用されています。GoogleのChromeは、その印の作り方の一つ（ECDSA P-256）を、2027年3月15日から信用しない計画です。</p><p>該当するサイトを開くと、全画面の警告が出ます。ふつうの利用者が何かをする必要はなく、サイトを運営する側が、別の種類の身分証に取り替える準備をします。</p>",
+     "fig": [
+      "古い身分証は、期限で使えなくなる",
+      "layer"
+     ]
+    },
+    "it": {
+     "lead": "Chromeは、Chrome Root Storeのルートに連なる証明書チェーンにECDSA P-256のCA鍵があると、2027年3月15日以降は信頼しない計画です。",
+     "body": "<ul><li>対象はCA（ルート・中間）の鍵です。サーバー自身の鍵ではありません。サーバー鍵がRSAでも、チェーンにP-256のCAがあれば影響を受けます。</li><li>影響：全画面の警告（インタースティシャル）が表示されます。</li><li>対処：P-256のCAを含まないチェーンの証明書に取り替えます。CNSA 1.0に適合するCAが望ましいとされています。</li><li>12月11日の更新：ローカルに信頼させた社内PKIのP-256ルートや中間CAは、この変更でブロックされません。</li><li>背景：GoogleはPQC（耐量子暗号）への移行を進める取り組みの一部で、緊急性の高まりから前倒しした、と説明しています。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "Googleの12月3日付の投稿によると、2027年3月15日時点でP-256のCA鍵を信頼しない「意図」です（計画であり、実施の確定ではありません）。",
+     "body": "<ul><li>運営者への推奨：チェーン内のP-256 CA鍵を確認し、3月15日までに置き換える。自サーバーの鍵もP-256から移し、ハイブリッドML-KEM鍵共有（X25519MLKEM768）を採用する。</li><li>PQ認証：ウェブの完全移行にはMerkle Tree Certificates（MTC）が必要。ChromeはMTCに対応する計画で、CAの提供は来年の早い時期とされ、相互運用試験が進行中。他の主要ブラウザも多くが対応を表明。</li><li>二次資料（CircleID、Help Net Security等）にはChrome 164以降で適用、90日証明書は12月15日以降の発行分がすでに3月15日に影響を受けうる、との記述があるが、一次資料では確認できていない。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方（編集部）：PQC移行というと新しい方式の導入に目が向きますが、今回のように、古い方式を使い続けられなくする側の期限が先に来ることがあります。自社サイトの証明書チェーンの点検は、いまから始めても遅くありません。",
+   "sources": [
+    {
+     "name": "Google Security Blog：Keeping HTTPS connections safe in Chrome（一次資料）",
+     "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+    },
+    {
+     "name": "Cyble：Post-quantum cryptography after the NSA warning（二次資料）",
+     "url": "https://cyble.com/blog/post-quantum-cryptography-after-the-nsa-warning/"
+    }
+   ]
+  },
+  {
+   "id": "sonicwall-sma1000-kev",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月28日（米国）",
+   "title": "SonicWall SMA1000の認証バイパス（CVE-2026-152654）、CISAが悪用確認済みとしてKEVに追加",
+   "levels": {
+    "hs": {
+     "lead": "会社の外から社内に入るための機器に、合言葉なしで入れてしまう欠陥が見つかり、実際に狙われています。",
+     "body": "<p>この機器は、在宅勤務などで社内のシステムにつなぐときの「入口の門番」です。欠陥があると、門番をだまして中に入られるおそれがあります。</p><p>メーカーは修理版（更新プログラム）を出しています。使っている組織は、早めに更新することが大切です。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "SonicWall SMA 1000の管理コンソールのREST APIに認証バイパスがあり、CISAが12月28日にKEV（悪用が確認された脆弱性の一覧）へ追加しました。",
+     "body": "<ul><li>CVSS 9.8。認証なしでネットワーク越しに悪用できます。</li><li>対象：SMA 1000の6210、7210、8200vで、12.4.3-03670（platform-hotfix）以前。</li><li>修正版：12.4.3-04052（platform-hotfix）以降。</li><li>すぐ更新できない場合：管理画面へのアクセスを信頼できる管理用ネットワークに限り、SSHも管理者のアドレスだけに絞ります。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "SNWLID-2026-0024（12月17日公表）の脆弱性がKEVに入りました。CISAの通知ページでは「認証バイパス（代替パス・チャネル）」と分類されています。",
+     "body": "<ul><li>CVE-2026-152654、CVSS 9.8、12.4.x系の管理コンソールREST API。12.5.0-03082以前の12.5.x系とSMA 100シリーズは対象外。</li><li>SonicWallは当初「悪用の試みを把握しているが、顧客環境での悪用は未確認」としていた（12月18日報道）。KEV追加はその後の動き。</li><li>侵害の確認項目：想定外の設定エクスポート、SSH設定やauthorized_keysの変更、root等での見慣れないSSHログイン、アカウント・スケジュールタスク・起動スクリプトの新規・変更。</li><li>発見者は、Anthropicのスタッフとされている。</li><li>CISA通知ページには、連邦機関の期限の記載は確認できなかった。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": "見方：修正版を当てても、すでに入られていれば設定の改変や鍵の追加は残ります。更新とあわせて、上の確認項目を見ておく価値があります。",
+   "sources": [
+    {
+     "name": "CISA：Adds Three Known Exploited Vulnerabilities to Catalog（12/28）",
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/437d999"
+    },
+    {
+     "name": "The Hacker News：SonicWall warns of suspected exploitation（二次資料）",
+     "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+    }
+   ]
+  },
+  {
+   "id": "kev-1228-other-two",
+   "tag": "脆弱性",
+   "hot": false,
+   "date": "2026年12月28日（米国）",
+   "title": "同日のKEV追加：Movable Typeのコードインジェクション、Rocket Terminal Emulatorの認証欠如",
+   "levels": {
+    "hs": {
+     "lead": "同じ日に、ほかに2つの製品の欠陥も「実際に悪用されている」一覧に加わりました。",
+     "body": "<p>ブログなどを作るソフトと、古い業務システムに接続するためのソフトです。どちらも、使っている組織は、メーカーの案内を確認して更新する必要があります。</p>",
+     "fig": null
+    },
+    "it": {
+     "lead": "SonicWallのほかに、Six Apart Movable TypeとRocket Softwareの製品の脆弱性が、同じ通知でKEVに追加されました。",
+     "body": "<ul><li>Movable Type：コードインジェクション（CVE-2026-139968）。</li><li>Rocket Terminal Emulator：重要機能の認証欠如（CVE-2026-155261）。</li><li>KEVに入ると、米国の連邦機関は、BOD 26-04のリスクに基づく優先順位で対応します。民間にも、対応の優先付けの目安として使うことが勧められています。</li></ul>",
+     "fig": null
+    },
+    "pro": {
+     "lead": "CISAの同日通知に3件が載り、2件はSonicWall以外です。",
+     "body": "<ul><li>CVE-2026-139968：Six Apart Movable Type、Code Injection。</li><li>CVE-2026-155261：Rocket Software Rocket Terminal Emulator、Missing Authentication for Critical Function。</li><li>BOD 26-04は、公開資産で、悪用されると資産を完全に掌握される高リスクのKEVの修正を急ぎ、低リスクは後回しにする方針。侵害有無の確認の基本も定める。連邦文民機関向けだが、全組織に適用を勧めている。</li><li>修正版の番号は、私たちは確認できていない。各ベンダーの情報を参照してください。</li></ul>",
+     "fig": null
+    }
+   },
+   "opinion": null,
+   "sources": [
+    {
+     "name": "CISA：Adds Three Known Exploited Vulnerabilities to Catalog（12/28）",
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/437d999"
+    }
+   ]
+  }
+ ]
+}
